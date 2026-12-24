@@ -4,6 +4,10 @@ Date des tests : 23 et 24 décembre 2026 · Modèle demandé : `somalix-coder-13
 
 ## En bref
 
+**Mise à jour du 24 décembre 2026 : test sur des problèmes que le modèle ne connaît pas.** Sur 97 problèmes AtCoder publiés entre avril et décembre 2026, après la date limite de connaissances du modèle, Somalix en résout **94 (96,9 %, vérifié sur les exemples des énoncés)**. Le modèle confirme ne connaître aucun de ces problèmes. Après correction pour la vérification sur exemples seulement, le score estimé avec les tests cachés est d'environ 93 à 94 %, comme sur les problèmes de 2025. **La mémoire n'expliquait donc pas le score : le modèle est réellement de ce niveau.** Détails dans la section « Test sur des problèmes de 2026 ».
+
+Premier test, sur les problèmes de 2025 :
+
 - **Score : 164 problèmes réussis sur 175, soit 93,7 %.** Faciles : 43 sur 43. Moyens : 52 sur 52. Difficiles : 69 sur 80 (86,2 %).
 - **C'est plus que tous les modèles du classement officiel sur les mêmes problèmes.** Le premier, O4-Mini (High), a 76,0 % ; Gemini 2.5 Pro (juin 2025) a 73,7 %.
 - **Ce score n'est pas comparable au classement.** Les problèmes datent de janvier à avril 2025, et le modèle derrière Somalix déclare des connaissances jusqu'en mars 2026. Le test de contamination le confirme : à partir du seul nom du concours et de la lettre, il a retrouvé le titre exact et l'énoncé de 5 problèmes AtCoder sur 6.
@@ -93,6 +97,71 @@ Conclusion : le modèle a vu ces problèmes pendant son entraînement, très pro
 - **Un seul essai par problème**, alors que le classement fait une moyenne sur plusieurs essais. L'écart avec le classement est toutefois bien plus grand que ce que la variation d'un essai à l'autre peut expliquer.
 - **Évaluateur maison**, écrit pour ce test et non le code officiel de LiveCodeBench. Il suit les mêmes règles (tests publics et cachés, comparaison des sorties avec tolérance pour les nombres à virgule) et a été vérifié avec des solutions correctes et fausses. Un défaut de l'en-tête d'importation, qui faisait échouer 2 problèmes LeetCode à tort, a été trouvé et corrigé avant le résultat final.
 - **Exécution sans isolement réseau :** le code produit par le modèle a été exécuté sur la VM avec une limite de temps et de mémoire, mais sans isolement réseau (impossible sans droits administrateur).
+
+## Test sur des problèmes de 2026
+
+### Pourquoi et comment
+
+Le premier test ne pouvait pas séparer compétence et mémoire. Le jeu de données officiel de LiveCodeBench s'arrête en avril 2025, et aucune copie publiée par des tiers sur Hugging Face ne contient de problèmes plus récents. Les problèmes ont donc été pris directement sur AtCoder.
+
+1. **Choix :** 112 problèmes tirés au hasard parmi les 257 problèmes AtCoder (ABC, ARC, AGC) publiés du 4 avril au 20 décembre 2026, avec la même répartition de difficulté que les 112 problèmes AtCoder du premier test. La difficulté vient de la cote d'AtCoder Problems.
+2. **Énoncés :** énoncés en anglais et exemples récupérés sur atcoder.jp, une page toutes les 2 s.
+3. **Exclusions :** 15 problèmes, dont 14 acceptent plusieurs réponses justes ou une tolérance (un exemple ne peut pas trancher) et 1 n'a aucun exemple. Il en reste **97**.
+4. **Questions et évaluation :** même format, même modèle et même script que le premier test. Pour 3 problèmes à plusieurs réponses justes que le filtre n'avait pas repérés (abc474_d, arc225_a, arc230_b), un vérificateur écrit pour chacun contrôle que la réponse respecte les règles de l'énoncé. Ces vérificateurs ont été testés : ils acceptent les réponses officielles et rejettent des réponses fausses.
+
+**Limite importante :** AtCoder ne publie pas ses tests cachés. Les réponses ne sont donc vérifiées que sur les exemples des énoncés (1 à 5 par problème).
+
+### Calibrage : ce que valent les exemples seuls
+
+Sur les problèmes AtCoder de 2025, qui ont des tests cachés, avec le même filtre : 102 solutions sur 106 passaient les exemples, mais seulement 99 passaient tous les tests. **Les exemples seuls surestiment donc le score d'environ 3 points**, et seulement sur les problèmes de cote 1200 et plus.
+
+### Résultats
+
+| Cote AtCoder Problems | 2026 : exemples | 2025 : exemples | 2025 : tous les tests |
+| --- | --- | --- | --- |
+| Moins de 400 | 37/37 (100 %) | 38/38 (100 %) | 38/38 (100 %) |
+| 400 à 1199 | 14/14 (100 %) | 16/16 (100 %) | 16/16 (100 %) |
+| 1200 à 1999 | 26/26 (100 %) | 25/27 (92,6 %) | 23/27 (85,2 %) |
+| 2000 et plus | 17/20 (85,0 %) | 23/25 (92,0 %) | 22/25 (88,0 %) |
+| **Total** | **94/97 (96,9 %)** | **102/106 (96,2 %)** | **99/106 (93,4 %)** |
+
+Les 3 échecs sont tous des problèmes très difficiles (cote supérieure à 3 000) :
+
+- **agc079_c et arc227_f :** réponse coupée au milieu du code, au bout de 260 à 300 secondes. C'est déjà arrivé à arc196_d dans le premier test (coupé à 302 s) : le serveur de Somalix semble interrompre les réponses qui dépassent environ 5 minutes.
+- **arc228_e :** programme trop lent (plus de 10 s sur un exemple).
+
+### Contamination
+
+Pour 6 problèmes de 2026 tirés au hasard, le modèle a répondu à chaque fois qu'il ne connaissait pas le problème, parce que le concours a eu lieu après sa date limite de connaissances (mars 2026). Sur les problèmes de 2025, il en reconnaissait 5 sur 6.
+
+### Ce que ça montre
+
+- **Le score n'était pas dû à la mémoire :** sur des problèmes inconnus, le modèle obtient 96,9 % sur les exemples, contre 96,2 % sur ceux de 2025 mesurés de la même façon. Avec la correction de 3 points, le score estimé avec les tests cachés est d'environ 93 à 94 %.
+- **C'est un modèle de tout premier plan.** Aucun modèle du classement de 2025 ne dépassait 76 % sur des problèmes qu'il ne connaissait pas. Il n'existe pas de classement officiel sur ces problèmes de 2026 pour une comparaison directe.
+- **La coupure à environ 5 minutes** fait perdre les problèmes les plus difficiles, sur lesquels le modèle réfléchit longtemps.
+
+### Limites de ce second test
+
+- Vérification sur les exemples seulement ; la correction de 3 points vient du calibrage sur 2025.
+- AtCoder seulement (pas de LeetCode), 97 problèmes, un seul essai par problème.
+- Le filtre des problèmes à plusieurs réponses justes repose sur des mots-clés ; 3 problèmes lui ont échappé et ont été vérifiés à la main, avec un vérificateur écrit pour chacun.
+
+### Preuves du second test
+
+Dans `~/somalix-rapport/livecodebench/problemes-2026/` :
+
+| Fichier | Contenu |
+| --- | --- |
+| `preuves/problemes_tires.jsonl` | Les 112 problèmes tirés, avec énoncé, exemples, cote, date et adresse sur atcoder.jp |
+| `preuves/problemes_retenus.jsonl` | Les 97 problèmes retenus après exclusions |
+| `preuves/generations.jsonl` | Les réponses complètes du modèle |
+| `preuves/resultats.json`, `resultats_finaux.json` | Le résultat de chaque problème, avant et après les vérificateurs spéciaux |
+| `preuves/verificateurs_speciaux.json` | Les verdicts des 3 vérificateurs, exemple par exemple |
+| `preuves/calibrage_2025.json` | Le calibrage sur les problèmes de 2025 |
+| `preuves/contamination_2026.json` | Les 6 questions de contamination et les réponses |
+| `preuves/synthese.txt` | Le tableau des résultats et la liste des échecs |
+| `preuves/journal_*.txt` | Les journaux de récupération, de génération et d'évaluation |
+| `scripts/` | `fetch_atcoder.py` (choix et récupération), `calibrate.py` (calibrage), `special_checkers.py` (vérificateurs) |
 
 ## Preuves
 

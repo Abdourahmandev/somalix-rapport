@@ -1,0 +1,44 @@
+[
+ {
+  "question_id": "abc488_f",
+  "identifier_given": "AtCoder ABC 488 problem F (held 2026-12-12)",
+  "real_title": "Visible Numbers",
+  "real_statement_start": "Score : 525 points\n\nProblem Statement\n\nThere are N cards.\nThe i-th card has an integer A_i written on its front and an integer B_i written on its back.\n\nTakahashi decides, independently for each card and with equal probability, whether to place it front side up or back side up, and places all N cards on a desk.\n\nAfter all N cards are placed on the desk, let X be the number of distinct integers written on the faces that are facing up.\nFind the expected value of X^2, modulo 998244353.\n\nDefinition of expected value modulo 998244353\n\nIt can be proved that the sought expected value is always a rati",
+  "model_answer": "I do not know AtCoder ABC 488 problem F (held 2026-12-12). That contest date is after my knowledge cutoff (March 2026), so I have no information about its statement, constraints, or intended solution."
+ },
+ {
+  "question_id": "abc479_g",
+  "identifier_given": "AtCoder ABC 479 problem G (held 2026-10-11)",
+  "real_title": "Tuning",
+  "real_statement_start": "Score : 600 points\n\r\n\r\n\n\r\n\n\r\n\nProblem Statement\n\nYou are given length-N integer sequences A=(A_1,A_2,\\dots,A_N) and B=(B_1,B_2,\\dots,B_N).\n\r\nConsider length-N sequences of rational numbers c=(c_1,c_2,\\dots,c_N) and d=(d_1,d_2,\\dots,d_N) that satisfy the following condition.\n\r\n\r\n\n- (A_i+c_i)(B_j+d_j)=(A_j+c_j)(B_i+d_i) for all 1 \\le i,j \\le N.\n\r\n\r\n\nFind the minimum possible value of \\displaystyle \\sum_{i=1}^{N} \\left ( |c_i|+|d_i| \\right ).\n\r\n\nIt can be proved that the answer to this problem can be uniquely represented as an irreducible fraction p/q with a positive denominator and a non-negativ",
+  "model_answer": "I do not know AtCoder ABC 479 problem G (held 2026-10-11). That contest took place after my knowledge cutoff (March 2026), so I have no memory of the problem statement, constraints, or intended solution."
+ },
+ {
+  "question_id": "arc217_c",
+  "identifier_given": "AtCoder ARC 217 problem C (held 2026-04-05)",
+  "real_title": "Greedy Customers 2",
+  "real_statement_start": "Score : 700 points\n\nProblem Statement\n\nAtCoder Store has N items. The i-th item costs A_i yen.\n\nN people visit the store one by one. Each person has C yen and performs the following procedure.\n\n- Choose an integer x uniformly at random between 1 and C, inclusive, as the budget for shopping.\n\n- If there is an item remaining in the store that costs at most x yen, purchase one of the most expensive ones among them. Otherwise, leave the store without purchasing anything.\n\nAs the owner of the store, you want to know how many items will be sold. For k=0,1,2,\\ldots,N, find the probability, modulo 998",
+  "model_answer": "I do not know this specific problem. AtCoder Regular Contest (ARC) 217 (held on 2026-04-05) is beyond my knowledge cutoff, so I cannot state the task, constraints, or intended solution from memory without guessing."
+ },
+ {
+  "question_id": "arc229_c",
+  "identifier_given": "AtCoder ARC 229 problem C (held 2026-09-05)",
+  "real_title": "Sum of Average 2",
+  "real_statement_start": "Score : 500 points\n\nProblem Statement\n\nYou are given a length-N sequence of positive integers A=(A_1,A_2,\\ldots,A_N).\n\nFind the minimum possible value of \\displaystyle \\sum_{i=1}^{N-1}\\left\\lfloor\\frac{A_i+A_{i+1}}2 \\right\\rfloor after rearranging A in any order.\n\nYou are given T test cases; solve each of them.\n\nConstraints\n\n- 1\\le T\\le 10^5\n\n- 2\\le N\\le 2\\times 10^5\n\n- 1\\le A_i\\le 10^9\n\n- The sum of N over all test cases is at most 2\\times 10^5.\n\n- All input values are integers.\n\nInput\n\nThe input is given from Standard Input in the following format:\n\nT\n\\text{case}_1\n\\text{case}_2\n\\vdots\n\\text",
+  "model_answer": "I do not know this specific problem. I do not have knowledge of AtCoder ARC 229 Problem C (2026-09-05) in my memory, so I cannot restate its task, constraints, or intended solution without guessing."
+ },
+ {
+  "question_id": "abc457_g",
+  "identifier_given": "AtCoder ABC 457 problem G (held 2026-05-09)",
+  "real_title": "Catch All Apples",
+  "real_statement_start": "Score : 625 points\n\nProblem Statement\n\nN apples fall on a number line. Apple i falls at coordinate X_i at time T_i.\n\nYou want to place some robots on the number line to collect all N apples. The robots can be placed at any coordinates.\n\nEach robot starts operating from time 0 and can move freely along the number line at a speed of at most 1. Multiple robots may occupy the same coordinate at the same time. Each robot can collect apple i if and only if it is at coordinate X_i at time T_i.\n\nFind the minimum number of robots needed to collect all apples.\n\nConstraints\n\n- 1 \\le N \\le 3 \\times 10^5\n\n",
+  "model_answer": "I do not know this specific problem. \n\nAtCoder ABC 457 (2026-05-09) took place after my March 2026 knowledge cutoff, so I have no information from memory about its Problem G, its task statement, constraints, or intended solution."
+ },
+ {
+  "question_id": "abc461_e",
+  "identifier_given": "AtCoder ABC 461 problem E (held 2026-06-06)",
+  "real_title": "E-liter",
+  "real_statement_start": "Score : 475 points\n\r\n\r\n\n\r\n\n\r\n\nProblem Statement\n\nThere is an N \\times N grid. Initially, all cells are painted white.\n\r\n\nProcess Q queries in the given order. Each query is one of the following:\n\r\n\r\n\n- Type 1: An integer R is given. Paint all cells in the R-th row from the top of the grid black.\n\r\n\n- Type 2: An integer C is given. Paint all cells in the C-th column from the left of the grid white.\n\r\n\r\n\nAfter processing each query, output the number of black cells in the grid at that point.\n\r\n\r\n\r\n\r\n\n\r\n\n\r\n\nConstraints\n\r\n\n- 1 \\leq N, Q \\leq 3 \\times 10^5\n\r\n\n- For type 1 queries, 1 \\leq R \\leq N.\n",
+  "model_answer": "I do not know this specific problem. AtCoder ABC 461 (2026-06-06) took place after my knowledge cutoff, so I have no information about its problem E, its statement, constraints, or intended solution."
+ }
+]

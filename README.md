@@ -6,7 +6,8 @@ Tests réalisés du 20 au 24 décembre 2026, sur une machine virtuelle Ubuntu 26
 
 ## En bref
 
-- **Le code produit est bon.** 30 exercices réussis sur 30, puis 164 problèmes de concours sur 175 (93,7 %).
+- **Le code produit est bon.** 30 exercices réussis sur 30, 164 problèmes de concours de 2025 sur 175 (93,7 %), puis 94 problèmes de 2026 sur 97 (96,9 %, vérifiés sur les exemples des énoncés seulement).
+- **La mémoire n'explique pas ce score.** Les problèmes de 2026 sont sortis après la date limite de connaissances annoncée par le modèle, et il garde le même niveau.
 - **Les noms de modèle ne correspondent pas à ce qui répond.** `edge-3b`, `coder-13b` et `studio-24b` se comportent comme un seul grand modèle cloud. Aucun modèle de 13 milliards de paramètres n'a pu être testé seul.
 - **L'API et l'application de bureau ne sont pas « 100 % sur votre ordinateur ».** Elles se connectent à des serveurs de Google. Seul le bridge local en mode gratuit n'a fait aucune connexion extérieure.
 - **Le masquage des données personnelles est insuffisant.** Sur 29 données fictives, 22 passent en clair dans le bridge local et 16 restent visibles du modèle avec l'API.
@@ -17,12 +18,13 @@ Tests réalisés du 20 au 24 décembre 2026, sur une machine virtuelle Ubuntu 26
 | Test | Résultat | Rapport |
 | --- | --- | --- |
 | 10 exercices Python, sur 3 noms de modèle | 30 réussis sur 30, environ 4 s par réponse | [RAPPORT.md](RAPPORT.md) |
-| LiveCodeBench, 175 problèmes de concours | 164 réussis (93,7 %) | [livecodebench](livecodebench/RAPPORT_LIVECODEBENCH.md) |
+| LiveCodeBench, 175 problèmes de 2025 | 164 réussis (93,7 %), tests complets | [livecodebench](livecodebench/RAPPORT_LIVECODEBENCH.md) |
+| AtCoder, 97 problèmes d'avril à décembre 2026 | 94 réussis (96,9 %), exemples des énoncés seulement | [section 2026](livecodebench/RAPPORT_LIVECODEBENCH.md#test-sur-des-problèmes-de-2026) |
 | Identification du modèle | Grand modèle cloud, probablement Gemini (non prouvé) | [empreinte](empreinte/RAPPORT_EMPREINTE.md) |
 | Réseau et données personnelles | Données envoyées chez Google, masquage incomplet | [securite](securite/RAPPORT_SECURITE.md) |
 | Correction automatique du code | Syntaxe réparée, erreurs de logique non détectées | [boucle-fermee](boucle-fermee/RAPPORT_BOUCLE_FERMEE.md) |
 
-### LiveCodeBench
+### LiveCodeBench : problèmes de 2025
 
 | Difficulté | Réussis | Taux |
 | --- | --- | --- |
@@ -34,7 +36,22 @@ Tests réalisés du 20 au 24 décembre 2026, sur une machine virtuelle Ubuntu 26
 Ce score demande deux précautions :
 
 - **Ce n'est pas le score d'un modèle 13B.** Sur les 174 réponses reçues, 170 portent l'en-tête `frontier-escalated-anonymized`, qui annonce un renvoi vers un modèle plus puissant.
-- **Il n'est pas comparable au classement officiel.** Les problèmes datent de janvier à avril 2025 et le modèle en connaissait déjà : il a reconnu 5 problèmes AtCoder sur 6 à partir de leur seul numéro.
+- **Il n'est pas comparable au classement officiel.** Les problèmes datent de janvier à avril 2025 et le modèle en connaissait déjà : il a reconnu 5 problèmes AtCoder sur 6 à partir de leur seul numéro. Le test suivant répond à ce doute.
+
+### AtCoder : problèmes de 2026, inconnus du modèle
+
+| Cote de difficulté | 2026, exemples | 2025, exemples | 2025, tous les tests |
+| --- | --- | --- | --- |
+| Moins de 400 | 37 / 37 | 38 / 38 | 38 / 38 |
+| 400 à 1199 | 14 / 14 | 16 / 16 | 16 / 16 |
+| 1200 à 1999 | 26 / 26 | 25 / 27 | 23 / 27 |
+| 2000 et plus | 17 / 20 | 23 / 25 | 22 / 25 |
+| **Total** | **94 / 97 (96,9 %)** | **102 / 106 (96,2 %)** | **99 / 106 (93,4 %)** |
+
+- **Score estimé avec des tests complets : environ 93 à 94 %.** AtCoder ne publie pas ses tests cachés. Sur les problèmes de 2025, les exemples seuls surestiment le score d'environ 3 points.
+- **Le modèle ne semble pas connaître ces problèmes.** Interrogé sur 6 d'entre eux, il a répondu 6 fois qu'il ne les connaissait pas.
+- **Les 3 échecs sont des problèmes très difficiles** (cote supérieure à 3 000) : 2 réponses coupées après 4 à 5 minutes et 1 programme trop lent.
+- **Ce n'est toujours pas le score d'un modèle 13B :** 95 réponses sur 97 portent l'en-tête `frontier-escalated-anonymized`.
 
 ### Modèle réellement utilisé
 
@@ -69,6 +86,7 @@ Ce score demande deux précautions :
 ## Limites
 
 - Qualité du code : un seul essai par exercice ou problème, en Python uniquement.
+- Problèmes de 2026 : réponses vérifiées sur 1 à 5 exemples par problème, AtCoder seulement. Pour 3 problèmes à plusieurs réponses justes, un vérificateur a été écrit après coup (91 réussis sur 97 avant cette correction).
 - Le modèle exact n'est pas prouvé : l'hypothèse Gemini repose sur des indices.
 - L'analyse réseau montre où partent les données, pas leur contenu, qui est chiffré.
 - Le service est hébergé : les résultats peuvent changer si le modèle change.
@@ -80,7 +98,8 @@ Chaque rapport détaille sa méthode et ses propres limites.
 | Chemin | Contenu |
 | --- | --- |
 | `RAPPORT.md`, `preuves/`, `banc_de_test.py` | Premier test : rapport, code généré et script |
-| `livecodebench/` | Test sur les 175 problèmes |
+| `livecodebench/` | Test sur les 175 problèmes de 2025 |
+| `livecodebench/problemes-2026/` | Test sur les 97 problèmes de 2026 |
 | `empreinte/` | Recherche du modèle réellement utilisé |
 | `securite/` | Connexions réseau et masquage des données |
 | `boucle-fermee/` | Vérification et réparation automatiques du code |

@@ -1,0 +1,53 @@
+{
+ "abc474_d": {
+  "pass": true,
+  "samples": [
+   {
+    "ok": true,
+    "why": "Takahashi heavier?",
+    "got": "Yes\n1 1000000000000000000 1\n",
+    "official": "Yes\n4 7 4\n"
+   },
+   {
+    "ok": true,
+    "why": "expected No",
+    "got": "No\n",
+    "official": "No\n"
+   },
+   {
+    "ok": true,
+    "why": "expected No",
+    "got": "No\n",
+    "official": "No\n"
+   }
+  ]
+ },
+ "arc225_a": {
+  "pass": true,
+  "samples": [
+   {
+    "ok": true,
+    "why": "ok",
+    "got": "3 1 4\n1 3 2\n3 4 1\n",
+    "official": "4 1 4\n1 3 2\n4 4 2\n"
+   },
+   {
+    "ok": true,
+    "why": "ok",
+    "got": "3 2\n2 3\n",
+    "official": "1 1\n1 1\n"
+   }
+  ]
+ },
+ "arc230_b": {
+  "pass": true,
+  "samples": [
+   {
+    "ok": true,
+    "why": "ok",
+    "got": "5\nchmax 1 2\nchmin 2 3\nchmin 1 1\nchmax 3 3\nchmax 2 2\n-1\n",
+    "official": "2\nchmax 1 2\nchmin 2 3\n-1\n"
+   }
+  ]
+ }
+}

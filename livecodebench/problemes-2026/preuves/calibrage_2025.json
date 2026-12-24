@@ -1,0 +1,744 @@
+[
+ {
+  "question_id": "abc387_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc387_f",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc387_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 4
+ },
+ {
+  "question_id": "abc387_c",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc388_d",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc388_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc388_g",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc388_c",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc388_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc388_f",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc388_e",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc389_d",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc389_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc389_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc389_g",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc389_f",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc389_e",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc390_e",
+  "band": "1200-1999",
+  "samples_pass": false,
+  "all_tests_pass": false,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc390_g",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc390_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 4
+ },
+ {
+  "question_id": "abc390_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc390_d",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc390_f",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc390_c",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc391_d",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc391_f",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc391_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc391_e",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc391_g",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc391_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc392_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc392_g",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc392_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc392_f",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": false,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc392_c",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc393_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc393_f",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc393_e",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc393_d",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc393_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc394_c",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc394_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc394_f",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc394_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc394_g",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 1
+ },
+ {
+  "question_id": "abc394_d",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc394_e",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc395_c",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc395_f",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 4
+ },
+ {
+  "question_id": "abc395_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 4
+ },
+ {
+  "question_id": "abc395_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc395_e",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 4
+ },
+ {
+  "question_id": "abc396_g",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc396_c",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc396_f",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc396_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc396_d",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc396_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 5
+ },
+ {
+  "question_id": "abc397_f",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc397_c",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc397_g",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc397_e",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc397_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc397_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc398_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 4
+ },
+ {
+  "question_id": "abc398_d",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc398_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc398_c",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "abc398_g",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc399_e",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 4
+ },
+ {
+  "question_id": "abc399_d",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 1
+ },
+ {
+  "question_id": "abc399_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 4
+ },
+ {
+  "question_id": "abc399_c",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc399_f",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc399_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 4
+ },
+ {
+  "question_id": "abc400_c",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc400_d",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 4
+ },
+ {
+  "question_id": "abc400_a",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "abc400_b",
+  "band": "<400",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 4
+ },
+ {
+  "question_id": "abc400_e",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 1
+ },
+ {
+  "question_id": "abc400_g",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "arc190_c",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": false,
+  "n_samples": 2
+ },
+ {
+  "question_id": "arc190_d",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc191_d",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc191_a",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc192_e",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc192_b",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": false,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc192_d",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc192_a",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc193_b",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "arc193_a",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "arc193_d",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 1
+ },
+ {
+  "question_id": "arc194_c",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc194_b",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc194_e",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "arc194_a",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc194_d",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 2
+ },
+ {
+  "question_id": "arc195_e",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc195_b",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc195_c",
+  "band": "1200-1999",
+  "samples_pass": false,
+  "all_tests_pass": false,
+  "n_samples": 1
+ },
+ {
+  "question_id": "arc195_d",
+  "band": ">=2000",
+  "samples_pass": false,
+  "all_tests_pass": false,
+  "n_samples": 1
+ },
+ {
+  "question_id": "arc195_a",
+  "band": "400-1199",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc196_b",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 1
+ },
+ {
+  "question_id": "arc196_c",
+  "band": ">=2000",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc196_a",
+  "band": "1200-1999",
+  "samples_pass": true,
+  "all_tests_pass": true,
+  "n_samples": 3
+ },
+ {
+  "question_id": "arc196_d",
+  "band": ">=2000",
+  "samples_pass": false,
+  "all_tests_pass": false,
+  "n_samples": 2
+ }
+]
