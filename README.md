@@ -13,6 +13,25 @@ Tests réalisés du 20 au 24 décembre 2026, sur une machine virtuelle Ubuntu 26
 - **Le masquage des données personnelles est insuffisant.** Sur 29 données fictives, 22 passent en clair dans le bridge local et 16 restent visibles du modèle avec l'API.
 - **La vérification automatique ne contrôle que la syntaxe.** Un code faux mais bien écrit est déclaré valide.
 
+## Bilan : Somalix tient-il ses promesses ?
+
+**Oui pour la qualité du code. Non pour la confidentialité, ni pour ce qui tourne réellement.** Le produit est excellent en programmation, mais il ne fonctionne pas comme il est vendu.
+
+| Promesse de Somalix | Ce que montrent les tests | Verdict |
+| --- | --- | --- |
+| Excellent en code | 30 exercices sur 30. 93,7 % sur les problèmes de 2025, où le meilleur modèle du classement officiel a 76 %. Environ 93 à 94 % (estimation) sur ceux de 2026. | ✅ Tenu |
+| Petits modèles open source (`edge-3b`, `coder-13b`, `studio-24b`) | Les trois noms mènent au même service, et des noms inventés sont acceptés aussi. C'est un grand modèle cloud, probablement Gemini (non prouvé). | ❌ Faux |
+| « 100 % sur votre ordinateur, zéro sortie réseau » | Vrai seulement pour le bridge local en mode gratuit. L'API et l'application de bureau se connectent à des serveurs de Google. | ❌ Faux, sauf le bridge gratuit |
+| Masquage des données personnelles (Loi 25) | 22 données sur 29 passent en clair avec le bridge, et les 29 avec le format « tableau ». Avec l'API, 16 sur 29 restent visibles du modèle. | ❌ Faux pour l'essentiel |
+| Vérification en boucle fermée | La réparation de syntaxe et l'annulation du mode agent marchent. Mais un code faux est déclaré valide, et le code cassé est livré quand les réparations échouent. | ⚠️ Partiel, trompeur |
+| Transparence technique (en-têtes de l'API) | Les en-têtes se contredisent : `local-edge-cpu` à côté de `Google Frontend`. Le nombre de tokens est une simple formule (caractères ÷ 4). | ❌ Pas fiable |
+| Compatible avec l'API OpenAI | Fonctionne pour l'essentiel. Mais l'API répond en streaming par défaut, et les réponses de plus de 5 minutes environ semblent coupées. | ⚠️ Partiel |
+
+**Faut-il l'utiliser ?**
+
+- **Pour un très bon assistant de programmation : oui**, si vous acceptez que votre code parte dans le cloud de Google en passant par Cogninet.
+- **Pour la confidentialité, l'exécution locale ou la Loi 25 : non.** La seule exception est le bridge local en mode gratuit, relié à un modèle que vous installez vous-même.
+
 ## Résumé des tests
 
 | Test | Résultat | Rapport |
@@ -89,6 +108,7 @@ Ce score demande deux précautions :
 - Problèmes de 2026 : réponses vérifiées sur 1 à 5 exemples par problème, AtCoder seulement. Pour 3 problèmes à plusieurs réponses justes, un vérificateur a été écrit après coup (91 réussis sur 97 avant cette correction).
 - Le modèle exact n'est pas prouvé : l'hypothèse Gemini repose sur des indices.
 - L'analyse réseau montre où partent les données, pas leur contenu, qui est chiffré.
+- Le fonctionnement hors ligne n'a pas pu être testé : il demande des droits d'administrateur.
 - Le service est hébergé : les résultats peuvent changer si le modèle change.
 
 Chaque rapport détaille sa méthode et ses propres limites.
