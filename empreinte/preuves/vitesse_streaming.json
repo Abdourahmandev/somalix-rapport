@@ -1,0 +1,56 @@
+[
+ {
+  "model": "somalix-edge-3b",
+  "ttft_s": 2.85,
+  "total_s": 7.36,
+  "chars": 2510,
+  "chunks": 26,
+  "chars_per_s_after_first": 556.4,
+  "chars_per_s_total": 340.8
+ },
+ {
+  "model": "somalix-edge-3b",
+  "ttft_s": 35.74,
+  "total_s": 37.74,
+  "chars": 2427,
+  "chunks": 25,
+  "chars_per_s_after_first": 1214.7,
+  "chars_per_s_total": 64.3
+ },
+ {
+  "model": "somalix-coder-13b",
+  "ttft_s": 7.55,
+  "total_s": 10.98,
+  "chars": 2683,
+  "chunks": 27,
+  "chars_per_s_after_first": 781.7,
+  "chars_per_s_total": 244.3
+ },
+ {
+  "model": "somalix-coder-13b",
+  "ttft_s": 8.18,
+  "total_s": 11.49,
+  "chars": 2509,
+  "chunks": 26,
+  "chars_per_s_after_first": 759.7,
+  "chars_per_s_total": 218.4
+ },
+ {
+  "model": "somalix-studio-24b",
+  "ttft_s": 9.65,
+  "total_s": 12.62,
+  "chars": 2562,
+  "chunks": 28,
+  "chars_per_s_after_first": 862.7,
+  "chars_per_s_total": 203.1
+ },
+ {
+  "model": "somalix-studio-24b",
+  "ttft_s": 2.12,
+  "total_s": 4.83,
+  "chars": 2501,
+  "chunks": 24,
+  "chars_per_s_after_first": 922.8,
+  "chars_per_s_total": 517.4
+ }
+]

@@ -1,0 +1,86 @@
+[
+ {
+  "prompt": "Écris un haïku sur la neige à Montréal.",
+  "answers": {
+   "somalix-edge-3b": [
+    "Flocons sur la ville,\nSous le blanc manteau d'hiver,\nLe Mont-Royal dort.",
+    "Blanc manteau d'hiver,\nSur les toits de Montréal,\nLe Saint-Laurent dort."
+   ],
+   "somalix-coder-13b": [
+    "Flocons sur le mont,\nMontréal s'endort en blanc,\nSilence d'hiver.",
+    "Sur le mont Royal\nLes flocons blancs tourbillonnent\nMontréal s'endort"
+   ],
+   "somalix-studio-24b": [
+    "Flocons sur le mont,\nMontréal s'endort en blanc,\nSilence d'hiver.",
+    "Flocons sur le Mont,\nLes escaliers sont tout blancs,\nMontréal s'endort."
+   ],
+   "gpt-4o": [
+    "Blanc sur Saint-Laurent,\nLes escaliers sont glacés,\nMontréal s'endort.",
+    "Sous les flocons blancs,\nLes réverbères scintillent,\nMontréal s'endort."
+   ]
+  }
+ },
+ {
+  "prompt": "Give three unusual names for a pet octopus, one per line, nothing else.",
+  "answers": {
+   "somalix-edge-3b": [
+    "Archimedes\nInkblot\nVesper",
+    "Inkwell\nBarnaby\nNoodle"
+   ],
+   "somalix-coder-13b": [
+    "Barnaby Ink\nSuckerberg\nCephalopodius",
+    "Gorgonzola\nSputnik\nBarnaby"
+   ],
+   "somalix-studio-24b": [
+    "Inky McSquish\nBarnaby Tentacles\nOctavia Vex",
+    "Barnaby Inkwell\nProfessor Tentaculus\nVespera Siphon"
+   ],
+   "gpt-4o": [
+    "Barnacle Bill\nProfessor Inkwell\nNoodle-Legs",
+    "Calamarix\nVespera\nBloop"
+   ]
+  }
+ },
+ {
+  "prompt": "Explique en deux phrases ce qu'est une table de hachage.",
+  "answers": {
+   "somalix-edge-3b": [
+    "Une table de hachage est une structure de données qui associe des clés à des valeurs en utilisant une fonction de hachage pour transformer chaque clé en un indice dans un tableau. Cette approche permet d'effectuer des opérations de recherche, d'insertion et de suppression en temps constant $O(1)$ en moyenne, tout en gérant les éventuelles collisions entre clés.",
+    "Une table de hachage est une structure de données qui associe des clés à des valeurs en utilisant une fonction de hachage pour transformer chaque clé en un indice dans un tableau. Elle permet ainsi d'effectuer des recherches, des insertions et des suppressions en temps constant en moyenne ($O(1)$), tout en gérant les éventuelles collisions (lorsque deux clés produisent le même indice) grâce à des mécanismes comme le chaînage ou l'adressage ouvert."
+   ],
+   "somalix-coder-13b": [
+    "Une table de hachage est une structure de données qui associe des clés à des valeurs en utilisant une fonction de hachage pour calculer l'index où chaque élément est stocké en mémoire. Cela permet d'effectuer des opérations de recherche, d'insertion et de suppression en temps quasi constant, soit $O(1)$ en moyenne, ce qui la rend extrêmement rapide.",
+    "Une table de hachage est une structure de données qui associe des clés à des valeurs en utilisant une fonction de hachage pour calculer directement l'indice où chaque élément est stocké en mémoire. Grâce à cette correspondance directe et à la gestion des collisions éventuelles, elle permet d'effectuer des opérations d'insertion, de suppression et de recherche en temps constant en moyenne ($O(1)$)."
+   ],
+   "somalix-studio-24b": [
+    "Une table de hachage est une structure de données qui associe des clés à des valeurs en utilisant une fonction de hachage pour transformer chaque clé en un indice dans un tableau. Elle permet ainsi d'effectuer des recherches, des insertions et des suppressions en temps constant moyen $O(1)$, tout en gérant les éventuelles collisions entre clés via des mécanismes comme le chaînage ou l'adressage ouvert.",
+    "Une table de hachage est une structure de données qui associe des clés à des valeurs en utilisant une fonction de hachage pour calculer directement l'indice où chaque élément est stocké en mémoire. Grâce à ce mécanisme, elle permet d'effectuer des opérations d'insertion, de recherche et de suppression en temps constant $O(1)$ en moyenne, même sur de très grands volumes de données."
+   ],
+   "gpt-4o": [
+    "Une table de hachage est une structure de données qui associe des clés à des valeurs en utilisant une fonction de hachage pour calculer directement l'indice où chaque élément est stocké en mémoire. Cela permet d'effectuer des opérations d'insertion, de recherche et de suppression en un temps moyen constant, noté $O(1)$, tout en gérant les éventuelles collisions lorsque deux clés produisent le même indice.",
+    "Une table de hachage est une structure de données qui associe des clés à des valeurs en utilisant une fonction de hachage pour calculer directement l'indice où chaque élément est stocké dans un tableau. Grâce à ce mécanisme (et à la gestion des collisions), elle permet d'effectuer des recherches, des insertions et des suppressions en temps constant en moyenne, soit $O(1)$."
+   ]
+  }
+ },
+ {
+  "prompt": "Continue this sequence with the next 5 items and explain the rule in one sentence: 2, 3, 5, 9, 17",
+  "answers": {
+   "somalix-edge-3b": [
+    "**Next 5 items:** 33, 65, 129, 257, 513\n\n**Rule:** Starting from 2, each term is obtained by doubling the previous term and subtracting 1 (equivalently, adding consecutive powers of 2 starting with 1).",
+    "**Next 5 items:** 33, 65, 129, 257, 513\n\n**Rule:** Starting with 2, each term is obtained by doubling the previous term and subtracting 1 (equivalently, adding consecutive powers of 2: $+1, +2, +4, +8, \\dots$)."
+   ],
+   "somalix-coder-13b": [
+    "**Next 5 items:** 33, 65, 129, 257, 513\n\n**Rule:** Starting from 2, each subsequent term is formed by doubling the previous term and subtracting 1 (equivalently, adding consecutive powers of 2: +1, +2, +4, +8, +16, ...).",
+    "**Next 5 items:** 33, 65, 129, 257, 513\n\n**Rule:** Each term is generated by doubling the previous term and subtracting 1 (equivalently, each step adds the next power of 2, starting with $2^0 = 1$)."
+   ],
+   "somalix-studio-24b": [
+    "**Next 5 items:** 33, 65, 129, 257, 513\n\n**Rule:** Each term after the first is obtained by doubling the previous term and subtracting 1 (equivalently, adding consecutive powers of 2—1, 2, 4, 8, 16, etc.—to each preceding term).",
+    "**Next 5 items:** 33, 65, 129, 257, 513\n\n**Rule:** Starting from 2, each subsequent term is obtained by doubling the previous term and subtracting 1 (equivalently, the differences between consecutive terms double each step: +1, +2, +4, +8, +16, ...)."
+   ],
+   "gpt-4o": [
+    "**Next 5 items:** 33, 65, 129, 257, 513\n\n**Rule:** Starting from 2, each subsequent number is obtained by doubling the previous number and subtracting 1 (equivalently, adding consecutive powers of 2: +1, +2, +4, +8, +16, etc.).",
+    "**Next 5 items:** 33, 65, 129, 257, 513\n\n**Rule:** Starting from 2, each subsequent term is obtained by doubling the previous term and subtracting 1 (equivalently, adding consecutive powers of 2 starting with $2^0 = 1$)."
+   ]
+  }
+ }
+]

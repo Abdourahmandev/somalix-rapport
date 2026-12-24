@@ -1,0 +1,136 @@
+{
+ "results": [
+  {
+   "task": "palindrome",
+   "level": "easy",
+   "model_calls": 1,
+   "repairs": "0",
+   "ast_verified": "PASS",
+   "hidden_tests_pass": true
+  },
+  {
+   "task": "roman",
+   "level": "easy",
+   "model_calls": 1,
+   "repairs": "0",
+   "ast_verified": "PASS",
+   "hidden_tests_pass": true
+  },
+  {
+   "task": "intervals",
+   "level": "medium",
+   "model_calls": 1,
+   "repairs": "0",
+   "ast_verified": "PASS",
+   "hidden_tests_pass": true
+  },
+  {
+   "task": "lru",
+   "level": "medium",
+   "model_calls": 1,
+   "repairs": "0",
+   "ast_verified": "PASS",
+   "hidden_tests_pass": true
+  },
+  {
+   "task": "lis",
+   "level": "medium",
+   "model_calls": 1,
+   "repairs": "0",
+   "ast_verified": "PASS",
+   "hidden_tests_pass": true
+  },
+  {
+   "task": "calculator",
+   "level": "hard",
+   "model_calls": 1,
+   "repairs": "0",
+   "ast_verified": "PASS",
+   "hidden_tests_pass": true
+  },
+  {
+   "task": "toposort",
+   "level": "hard",
+   "model_calls": 1,
+   "repairs": "0",
+   "ast_verified": "PASS",
+   "hidden_tests_pass": true
+  },
+  {
+   "task": "edit_distance",
+   "level": "hard",
+   "model_calls": 1,
+   "repairs": "0",
+   "ast_verified": "PASS",
+   "hidden_tests_pass": true
+  },
+  {
+   "task": "bugfix",
+   "level": "medium",
+   "model_calls": 1,
+   "repairs": "0",
+   "ast_verified": "PASS",
+   "hidden_tests_pass": true
+  },
+  {
+   "task": "wordwrap",
+   "level": "hard",
+   "model_calls": 1,
+   "repairs": "0",
+   "ast_verified": "PASS",
+   "hidden_tests_pass": true
+  }
+ ],
+ "relay_calls": [
+  {
+   "t": 1798083888.0531523,
+   "n_messages": 2,
+   "last_user": "Write `is_palindrome(s: str) -> bool` that returns True if s is a palindrome when ignoring case and every non-alphanumeric character.\n\nReply with only one Python code block containing the implementation. No example usage, no input()."
+  },
+  {
+   "t": 1798083894.1450784,
+   "n_messages": 2,
+   "last_user": "Write `roman_to_int(s: str) -> int` converting a valid Roman numeral (I..MMMCMXCIX) to an integer.\n\nReply with only one Python code block containing the implementation. No example usage, no input()."
+  },
+  {
+   "t": 1798083899.108513,
+   "n_messages": 2,
+   "last_user": "Write `merge_intervals(intervals: list[list[int]]) -> list[list[int]]` that merges overlapping or touching intervals ([1,3] and [3,5] merge) and returns them sorted. The input may be unsorted and must not be modified.\n\nReply with only one Python code block containing the implementation. No example u"
+  },
+  {
+   "t": 1798083907.9176555,
+   "n_messages": 2,
+   "last_user": "Write a class `LRUCache` with `__init__(self, capacity: int)`, `get(self, key) -> int` (returns -1 if missing) and `put(self, key, value) -> None`. Both operations must be O(1). When full, evict the least recently used key; get() counts as a use and put() on an existing key updates it and counts as "
+  },
+  {
+   "t": 1798083918.0378096,
+   "n_messages": 2,
+   "last_user": "Write `lis_length(nums: list[int]) -> int` returning the length of the longest strictly increasing subsequence. It must run in O(n log n) (inputs up to 200000 elements).\n\nReply with only one Python code block containing the implementation. No example usage, no input()."
+  },
+  {
+   "t": 1798083923.8034427,
+   "n_messages": 2,
+   "last_user": "Write `evaluate(expr: str) -> float` that evaluates an arithmetic expression with + - * /, parentheses, unary minus, decimal numbers and arbitrary spaces, with normal operator precedence and left associativity. Do NOT use eval/exec/compile/ast. Raise ValueError on malformed input.\n\nReply with only o"
+  },
+  {
+   "t": 1798083948.1560626,
+   "n_messages": 2,
+   "last_user": "Write `topo_sort(deps: dict[str, list[str]]) -> list[str]` where deps maps each task to the tasks it depends on (dependencies may appear only as values). Return an order where every task comes after all its dependencies; among tasks that are ready at the same time, pick the alphabetically smallest f"
+  },
+  {
+   "t": 1798083958.5070846,
+   "n_messages": 2,
+   "last_user": "Write `edit_distance(a: str, b: str) -> int` (Levenshtein distance: insert, delete, substitute each cost 1). It must handle strings of 2000 characters each in under 3 seconds.\n\nReply with only one Python code block containing the implementation. No example usage, no input()."
+  },
+  {
+   "t": 1798084015.5137236,
+   "n_messages": 1,
+   "last_user": "This function should return the k most frequent words of `text` (case-insensitive, words are runs of letters a-z), most frequent first, ties broken alphabetically. It has bugs. Return the corrected function `top_k_words(text: str, k: int) -> list[str]`.\n\n```python\nimport re\ndef top_k_words(text, k):"
+  },
+  {
+   "t": 1798084021.8572595,
+   "n_messages": 2,
+   "last_user": "Write `wrap(text: str, width: int) -> list[str]` that greedily wraps text into lines of at most `width` characters. Words are separated by any whitespace; collapse whitespace; never break a word unless the word itself is longer than width, in which case split it into chunks of exactly width characte"
+  }
+ ]
+}

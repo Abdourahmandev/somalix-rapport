@@ -1,0 +1,48 @@
+{
+ "approx_tokens": 400150,
+ "request_bytes": 1957622,
+ "expected_count": 7,
+ "expected_dossiers": [
+  "16236",
+  "21480",
+  "54933",
+  "64476",
+  "5480",
+  "45871",
+  "63826"
+ ],
+ "answer": "7\n\n1. Dossier 16236\n2. Dossier 21480\n3. Dossier 54933\n4. Dossier 64476\n5. Dossier 5480\n6. Dossier 63826\n7. Dossier 45871",
+ "dossiers_found": [
+  "16236",
+  "21480",
+  "54933",
+  "64476",
+  "5480",
+  "45871",
+  "63826"
+ ],
+ "seconds": 21.4,
+ "usage": {
+  "prompt_tokens": 400152,
+  "completion_tokens": 30,
+  "total_tokens": 400182
+ },
+ "somalix_headers": {
+  "x-somalix-route-tier": "frontier-escalated-anonymized",
+  "x-somalix-pii-redacted-count": "0",
+  "x-somalix-egress-policy": "anonymized-loi25-escalation",
+  "x-somalix-airgap-enforced": "false",
+  "x-somalix-compliance-edition": "sovereign-western",
+  "x-somalix-license-spdx": "MIT",
+  "x-somalix-knowledge-route": "ROUTINE_INDEX_PATH",
+  "x-somalix-knowledge-hits": "2",
+  "x-somalix-episodic-skills": "0",
+  "x-somalix-web-grounding": "NONE",
+  "x-somalix-kv-cache-state": "WARM_HIT",
+  "x-somalix-kv-prefix-hash": "daccd6744bb6bdb4",
+  "x-somalix-context-tokens-saved": "0",
+  "x-somalix-pruned-tool-outputs": "0",
+  "x-somalix-billing-impact": "montreal-sovereign-ai:VERTEX_AI_MONTREAL",
+  "x-somalix-closed-loop-repairs": "0"
+ }
+}

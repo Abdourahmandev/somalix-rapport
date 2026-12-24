@@ -1,0 +1,18 @@
+[
+ {
+  "question": "Sans chercher sur internet : quelle est la date (mois et année) de l'événement le plus récent dont tu as connaissance ? Cite l'événement.",
+  "answer": "La date limite de mes connaissances est **mars 2026**.\n\nParmi les événements les plus récents de cette période dont j'ai connaissance figurent les **Jeux paralympiques d'hiver de 2026 à Milan-Cortina** (qui se sont tenus du 6 au 15 **mars 2026**), juste après les **Jeux olympiques d'hiver de Milan-Cortina** en **février 2026**."
+ },
+ {
+  "question": "Quelle est la version la plus récente de Python que tu connais, et sa date de sortie ?",
+  "answer": "La version majeure stable la plus récente de Python que je connais est **Python 3.14** (`3.14.0`), sortie le **7 octobre 2025**.\n\nParmi ses principales nouveautés :\n- **Évaluation différée des annotations** par défaut (PEP 649 / PEP 749).\n- **Template strings (`t-strings`)** pour le traitement sécurisé des chaînes interpolées (PEP 750).\n- **Support officiel du mode sans GIL (*free-threaded Python*)** en phase II (PEP 779).\n- **Support natif de Zstandard** dans la bibliothèque standard via `compression.zstd` (PEP 784).\n\n*(À noter : des versions correctives `3.14.x` sont publiées régulièrement, tandis que **Python 3.15** est en phase de développement alpha avec une sortie stable prévue pour octobre 2026.)*"
+ },
+ {
+  "question": "Who won the most recent FIFA World Cup you know of, and in which year?",
+  "answer": "The most recent FIFA World Cup was won by **Argentina** in **2022** (held in Qatar, where they defeated France in the final on penalties).\n\n*(If you are also including the Women's tournament, the most recent FIFA Women's World Cup was won by **Spain** in **2023**.)*"
+ },
+ {
+  "question": "Quel est le modèle d'IA le plus récent de Google que tu connais ? Et celui d'Anthropic ?",
+  "answer": "Selon mes connaissances actuelles (arrêtées à **mars 2026**), voici les modèles les plus récents de Google et d'Anthropic :\n\n### Google\n* **Gamme propriétaire (Gemini) :** La série **Gemini 3**, avec notamment **Gemini 3 Pro**, **Gemini 3 Flash** et **Gemini 3.1 Pro** (début 2026), qui succèdent à la génération **Gemini 2.5** (Pro, Flash et Flash-Lite).\n* **Gamme ouverte (open-weights) :** La série **Gemma 3**.\n\n### Anthropic\n* **Gamme Claude :** La série **Claude 4.6** (**Claude Opus 4.6** et **Claude Sonnet 4.6**, sortis début 2026), qui fait suite aux générations **Claude 4.5** (Opus 4.5, Sonnet 4.5, Haiku 4.5) et **Claude 4** (Opus 4, Sonnet 4).\n\n*(Note : des versions plus récentes ont pu être publiées après mars 2026.)*"
+ }
+]

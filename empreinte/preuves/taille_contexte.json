@@ -1,0 +1,53 @@
+[
+ {
+  "chars": 100315,
+  "approx_tokens": 25078,
+  "request_bytes": 120119,
+  "status": 200,
+  "answer": "7341-ZÈBRE-ORANGE",
+  "found": true,
+  "usage": {
+   "prompt_tokens": 25080,
+   "completion_tokens": 12,
+   "total_tokens": 25092
+  },
+  "seconds": 2.3
+ },
+ {
+  "chars": 600237,
+  "approx_tokens": 150059,
+  "request_bytes": 715981,
+  "status": 200,
+  "answer": "7341-ZÈBRE-ORANGE",
+  "found": true,
+  "usage": {
+   "prompt_tokens": 150060,
+   "completion_tokens": 12,
+   "total_tokens": 150072
+  },
+  "seconds": 40.4
+ },
+ {
+  "chars": 1600245,
+  "approx_tokens": 400061,
+  "request_bytes": 1909559,
+  "status": 200,
+  "answer": "7341-ZÈBRE-ORANGE",
+  "found": true,
+  "usage": {
+   "prompt_tokens": 400062,
+   "completion_tokens": 12,
+   "total_tokens": 400074
+  },
+  "seconds": 14.5
+ },
+ {
+  "chars": 3200259,
+  "approx_tokens": 800064,
+  "request_bytes": 3815223,
+  "status": 413,
+  "error": "{\"success\":false,\"error\":\"PAYLOAD_TOO_LARGE\",\"message\":\"La taille de la requête dépasse la limite autorisée.\"}",
+  "found": false,
+  "seconds": 2.4
+ }
+]

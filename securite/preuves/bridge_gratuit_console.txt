@@ -1,0 +1,8 @@
+
+Somalix(TM) Local Closed-Loop IDE Bridge active
+  Tier         : FREE (unlimited hours, 1-pass single-file syntax)
+  IDE Endpoint : http://127.0.0.1:11436/v1
+  Local Runner : http://127.0.0.1:11500 (Ministral / Llama / Qwen / DeepSeek)
+  Verification : AST/Syntax (max retries: 1) | Project Tests: PRO ONLY (https://cogninet.ca)
+  Pro Upgrade  : Unlock 3-pass repair + pytest/vitest/tsc loop -> somalix-ide --activate <KEY>
+

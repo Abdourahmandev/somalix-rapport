@@ -1,0 +1,4 @@
+réponses: 174 / 175
+durée par réponse (s): médiane 21.049999999999997 max 302.6
+délai avant le premier mot (s, mode streaming): médiane 17.7 max 299.9 sur 161 réponses
+routes annoncées: {'frontier-escalated-anonymized': 170, 'local-edge-cpu': 4}

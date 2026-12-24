@@ -1,0 +1,1535 @@
+{
+ "chat": [
+  {
+   "tier": "gratuit",
+   "project": "vide",
+   "scenario": "syntax_fix",
+   "model_calls": 2,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "1",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "vide",
+   "scenario": "syntax_never",
+   "model_calls": 2,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "1",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "workspace_tests": null,
+   "upgrade_prompt": "Syntaxe/correction limitée à 1 passe en mode gratuit. Débloquez 3 passes + tests unitaires (pytest/vitest/tsc) avec Pro -> https://cogninet.ca",
+   "final_answer": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "vide",
+   "scenario": "semantic_bug",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "vide",
+   "scenario": "ts_type_error",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Structural AST check passed",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "vide",
+   "scenario": "js_broken",
+   "model_calls": 2,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "1",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "/tmp/somalix-ast-99G7iw/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "workspace_tests": null,
+   "upgrade_prompt": "Syntaxe/correction limitée à 1 passe en mode gratuit. Débloquez 3 passes + tests unitaires (pytest/vitest/tsc) avec Pro -> https://cogninet.ca",
+   "final_answer": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "vide",
+   "scenario": "go_broken",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "SKIPPED",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```go\npackage main\nfunc main() {\n  fmt.Println(\"x\"\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "vide",
+   "scenario": "second_block",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": null,
+   "upgrade_prompt": "Multi-fichiers détecté (2 fichiers) — vérification incrémentale par contrat + tests réservée au forfait Pro -> https://cogninet.ca",
+   "final_answer": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "vide",
+   "scenario": "multi_file_bug",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    ```python:calc/types.py\n    ^\nSyntaxError: invalid syntax\n",
+   "workspace_tests": null,
+   "upgrade_prompt": "Multi-fichiers détecté (2 fichiers) — vérification incrémentale par contrat + tests réservée au forfait Pro -> https://cogninet.ca",
+   "final_answer": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ok",
+   "scenario": "syntax_fix",
+   "model_calls": 2,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "1",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": null,
+   "upgrade_prompt": "Syntaxe OK (1 passe) — vérification logique sur vos tests (pytest) réservée au forfait Pro -> https://cogninet.ca",
+   "final_answer": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ok",
+   "scenario": "syntax_never",
+   "model_calls": 2,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "1",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "workspace_tests": null,
+   "upgrade_prompt": "Syntaxe/correction limitée à 1 passe en mode gratuit. Débloquez 3 passes + tests unitaires (pytest) avec Pro -> https://cogninet.ca",
+   "final_answer": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ok",
+   "scenario": "semantic_bug",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": null,
+   "upgrade_prompt": "Syntaxe OK (1 passe) — vérification logique sur vos tests (pytest) réservée au forfait Pro -> https://cogninet.ca",
+   "final_answer": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ok",
+   "scenario": "ts_type_error",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Structural AST check passed",
+   "workspace_tests": null,
+   "upgrade_prompt": "Syntaxe OK (1 passe) — vérification logique sur vos tests (pytest) réservée au forfait Pro -> https://cogninet.ca",
+   "final_answer": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ok",
+   "scenario": "js_broken",
+   "model_calls": 2,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "1",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "/tmp/somalix-ast-n9DHY7/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "workspace_tests": null,
+   "upgrade_prompt": "Syntaxe/correction limitée à 1 passe en mode gratuit. Débloquez 3 passes + tests unitaires (pytest) avec Pro -> https://cogninet.ca",
+   "final_answer": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ok",
+   "scenario": "go_broken",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "SKIPPED",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```go\npackage main\nfunc main() {\n  fmt.Println(\"x\"\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ok",
+   "scenario": "second_block",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": null,
+   "upgrade_prompt": "Multi-fichiers détecté (2 fichiers) — vérification incrémentale par contrat + tests réservée au forfait Pro -> https://cogninet.ca",
+   "final_answer": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ok",
+   "scenario": "multi_file_bug",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    ```python:calc/types.py\n    ^\nSyntaxError: invalid syntax\n",
+   "workspace_tests": null,
+   "upgrade_prompt": "Multi-fichiers détecté (2 fichiers) — vérification incrémentale par contrat + tests réservée au forfait Pro -> https://cogninet.ca",
+   "final_answer": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ko",
+   "scenario": "syntax_fix",
+   "model_calls": 2,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "1",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": null,
+   "upgrade_prompt": "Syntaxe OK (1 passe) — vérification logique sur vos tests (pytest) réservée au forfait Pro -> https://cogninet.ca",
+   "final_answer": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ko",
+   "scenario": "syntax_never",
+   "model_calls": 2,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "1",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "workspace_tests": null,
+   "upgrade_prompt": "Syntaxe/correction limitée à 1 passe en mode gratuit. Débloquez 3 passes + tests unitaires (pytest) avec Pro -> https://cogninet.ca",
+   "final_answer": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ko",
+   "scenario": "semantic_bug",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": null,
+   "upgrade_prompt": "Syntaxe OK (1 passe) — vérification logique sur vos tests (pytest) réservée au forfait Pro -> https://cogninet.ca",
+   "final_answer": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ko",
+   "scenario": "ts_type_error",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Structural AST check passed",
+   "workspace_tests": null,
+   "upgrade_prompt": "Syntaxe OK (1 passe) — vérification logique sur vos tests (pytest) réservée au forfait Pro -> https://cogninet.ca",
+   "final_answer": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ko",
+   "scenario": "js_broken",
+   "model_calls": 2,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "1",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "/tmp/somalix-ast-uVGT9Z/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "workspace_tests": null,
+   "upgrade_prompt": "Syntaxe/correction limitée à 1 passe en mode gratuit. Débloquez 3 passes + tests unitaires (pytest) avec Pro -> https://cogninet.ca",
+   "final_answer": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ko",
+   "scenario": "go_broken",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "SKIPPED",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```go\npackage main\nfunc main() {\n  fmt.Println(\"x\"\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ko",
+   "scenario": "second_block",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": null,
+   "upgrade_prompt": "Multi-fichiers détecté (2 fichiers) — vérification incrémentale par contrat + tests réservée au forfait Pro -> https://cogninet.ca",
+   "final_answer": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "tier": "gratuit",
+   "project": "tests_ko",
+   "scenario": "multi_file_bug",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "PRO_REQUIRED",
+   "repairs": "0",
+   "contract_loop": "PRO_REQUIRED",
+   "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    ```python:calc/types.py\n    ^\nSyntaxError: invalid syntax\n",
+   "workspace_tests": null,
+   "upgrade_prompt": "Multi-fichiers détecté (2 fichiers) — vérification incrémentale par contrat + tests réservée au forfait Pro -> https://cogninet.ca",
+   "final_answer": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "vide",
+   "scenario": "syntax_fix",
+   "model_calls": 2,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "SKIPPED",
+   "repairs": "1",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "vide",
+   "scenario": "syntax_never",
+   "model_calls": 4,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "SKIPPED",
+   "repairs": "3",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "vide",
+   "scenario": "semantic_bug",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "SKIPPED",
+   "repairs": "0",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "vide",
+   "scenario": "ts_type_error",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "SKIPPED",
+   "repairs": "0",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "Structural AST check passed",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "vide",
+   "scenario": "js_broken",
+   "model_calls": 4,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "SKIPPED",
+   "repairs": "3",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "/tmp/somalix-ast-d5VBLK/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "vide",
+   "scenario": "go_broken",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "SKIPPED",
+   "tests_verified": "SKIPPED",
+   "repairs": "0",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```go\npackage main\nfunc main() {\n  fmt.Println(\"x\"\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "vide",
+   "scenario": "second_block",
+   "model_calls": 4,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "SKIPPED",
+   "repairs": "3",
+   "contract_loop": "FAIL",
+   "diagnostic": "[Phase: IMPLEMENTATION | File: module_2.py] Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def mul(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "vide",
+   "scenario": "multi_file_bug",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "PASS",
+   "tests_verified": "SKIPPED",
+   "repairs": "0",
+   "contract_loop": "PASS",
+   "diagnostic": "Incremental Contract Loop passed (2 files across contract -> implementation)",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ok",
+   "scenario": "syntax_fix",
+   "model_calls": 2,
+   "test_runs": 1,
+   "ast_verified": "PASS",
+   "tests_verified": "PASS",
+   "repairs": "1",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": {
+    "runner": "pytest",
+    "passed": true,
+    "diagnostic": "Workspace tests passed (pytest)"
+   },
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ok",
+   "scenario": "syntax_never",
+   "model_calls": 4,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "SKIPPED",
+   "repairs": "3",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ok",
+   "scenario": "semantic_bug",
+   "model_calls": 1,
+   "test_runs": 1,
+   "ast_verified": "PASS",
+   "tests_verified": "PASS",
+   "repairs": "0",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": {
+    "runner": "pytest",
+    "passed": true,
+    "diagnostic": "Workspace tests passed (pytest)"
+   },
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ok",
+   "scenario": "ts_type_error",
+   "model_calls": 1,
+   "test_runs": 1,
+   "ast_verified": "PASS",
+   "tests_verified": "PASS",
+   "repairs": "0",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "Structural AST check passed",
+   "workspace_tests": {
+    "runner": "pytest",
+    "passed": true,
+    "diagnostic": "Workspace tests passed (pytest)"
+   },
+   "upgrade_prompt": null,
+   "final_answer": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ok",
+   "scenario": "js_broken",
+   "model_calls": 4,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "SKIPPED",
+   "repairs": "3",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "/tmp/somalix-ast-4oBNdr/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ok",
+   "scenario": "go_broken",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "SKIPPED",
+   "tests_verified": "SKIPPED",
+   "repairs": "0",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```go\npackage main\nfunc main() {\n  fmt.Println(\"x\"\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ok",
+   "scenario": "second_block",
+   "model_calls": 4,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "SKIPPED",
+   "repairs": "3",
+   "contract_loop": "FAIL",
+   "diagnostic": "[Phase: IMPLEMENTATION | File: module_2.py] Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def mul(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ok",
+   "scenario": "multi_file_bug",
+   "model_calls": 1,
+   "test_runs": 1,
+   "ast_verified": "PASS",
+   "tests_verified": "PASS",
+   "repairs": "0",
+   "contract_loop": "PASS",
+   "diagnostic": "Incremental Contract Loop passed (2 files across contract -> implementation)",
+   "workspace_tests": {
+    "runner": "pytest",
+    "passed": true,
+    "diagnostic": "Workspace tests passed (pytest)"
+   },
+   "upgrade_prompt": null,
+   "final_answer": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ko",
+   "scenario": "syntax_fix",
+   "model_calls": 4,
+   "test_runs": 3,
+   "ast_verified": "PASS",
+   "tests_verified": "FAIL",
+   "repairs": "3",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": {
+    "runner": "pytest",
+    "passed": false,
+    "diagnostic": "[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q"
+   },
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ko",
+   "scenario": "syntax_never",
+   "model_calls": 4,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "SKIPPED",
+   "repairs": "3",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ko",
+   "scenario": "semantic_bug",
+   "model_calls": 4,
+   "test_runs": 4,
+   "ast_verified": "PASS",
+   "tests_verified": "FAIL",
+   "repairs": "3",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "Python AST verified",
+   "workspace_tests": {
+    "runner": "pytest",
+    "passed": false,
+    "diagnostic": "[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q"
+   },
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ko",
+   "scenario": "ts_type_error",
+   "model_calls": 4,
+   "test_runs": 4,
+   "ast_verified": "PASS",
+   "tests_verified": "FAIL",
+   "repairs": "3",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "Structural AST check passed",
+   "workspace_tests": {
+    "runner": "pytest",
+    "passed": false,
+    "diagnostic": "[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q"
+   },
+   "upgrade_prompt": null,
+   "final_answer": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ko",
+   "scenario": "js_broken",
+   "model_calls": 4,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "SKIPPED",
+   "repairs": "3",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "/tmp/somalix-ast-81b2La/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ko",
+   "scenario": "go_broken",
+   "model_calls": 1,
+   "test_runs": 0,
+   "ast_verified": "SKIPPED",
+   "tests_verified": "SKIPPED",
+   "repairs": "0",
+   "contract_loop": "SINGLE_FILE",
+   "diagnostic": "",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```go\npackage main\nfunc main() {\n  fmt.Println(\"x\"\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ko",
+   "scenario": "second_block",
+   "model_calls": 4,
+   "test_runs": 0,
+   "ast_verified": "FAIL",
+   "tests_verified": "SKIPPED",
+   "repairs": "3",
+   "contract_loop": "FAIL",
+   "diagnostic": "[Phase: IMPLEMENTATION | File: module_2.py] Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def mul(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "workspace_tests": null,
+   "upgrade_prompt": null,
+   "final_answer": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "tier": "pro",
+   "project": "tests_ko",
+   "scenario": "multi_file_bug",
+   "model_calls": 4,
+   "test_runs": 4,
+   "ast_verified": "PASS",
+   "tests_verified": "FAIL",
+   "repairs": "3",
+   "contract_loop": "PASS",
+   "diagnostic": "Incremental Contract Loop passed (2 files across contract -> implementation)",
+   "workspace_tests": {
+    "runner": "pytest",
+    "passed": false,
+    "diagnostic": "[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q"
+   },
+   "upgrade_prompt": null,
+   "final_answer": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  }
+ ],
+ "cors": {
+  "origin_sent": "https://site-quelconque.example",
+  "access_control_allow_origin": "*",
+  "project_test_runs_triggered": 1,
+  "response_readable_by_that_site": true,
+  "answer": "```python\ndef add(a, b):\n    return a + b\n```"
+ },
+ "agent": [
+  {
+   "tier": "gratuit",
+   "scenario": "agent_wrong",
+   "exit_code": 1,
+   "stdout": "",
+   "stderr": "[Somalix Agent] Workspace tests failed — atomic rollback completed: [pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_add ___________________________________\n\n    def test_add():\n>       assert add(2, 3) == 5\nE       assert -1 == 5\nE        +  where -1 = add(2, 3)\n\ntests/test_math.py:4: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_math.py::test_add - assert -1 == 5\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q\n",
+   "file_before": "def add(a, b):\n    return a + b\n",
+   "file_after": "def add(a, b):\n    return a + b\n",
+   "file_changed": false
+  },
+  {
+   "tier": "gratuit",
+   "scenario": "agent_right",
+   "exit_code": 0,
+   "stdout": "{\n  \"ok\": true,\n  \"applied\": 1,\n  \"blocksDetected\": 1,\n  \"route\": \"EPISODIC_SKILL_HIT\",\n  \"astNodesInjected\": 3,\n  \"diagnostic\": \"Incremental Contract Loop passed (1 files across implementation)\",\n  \"durationMs\": 310,\n  \"externalEgressBytes\": 0\n}\n",
+   "stderr": "",
+   "file_before": "def add(a, b):\n    return a + b\n",
+   "file_after": "def add(a, b):\n    return a + b\n\ndef mul(a, b):\n    return a * b\n",
+   "file_changed": true
+  },
+  {
+   "tier": "pro",
+   "scenario": "agent_wrong",
+   "exit_code": 1,
+   "stdout": "",
+   "stderr": "[Somalix Agent] Workspace tests failed — atomic rollback completed: [pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_add ___________________________________\n\n    def test_add():\n>       assert add(2, 3) == 5\nE       assert -1 == 5\nE        +  where -1 = add(2, 3)\n\ntests/test_math.py:4: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_math.py::test_add - assert -1 == 5\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q\n",
+   "file_before": "def add(a, b):\n    return a + b\n",
+   "file_after": "def add(a, b):\n    return a + b\n",
+   "file_changed": false
+  },
+  {
+   "tier": "pro",
+   "scenario": "agent_right",
+   "exit_code": 0,
+   "stdout": "{\n  \"ok\": true,\n  \"applied\": 1,\n  \"blocksDetected\": 1,\n  \"route\": \"EPISODIC_SKILL_HIT\",\n  \"astNodesInjected\": 3,\n  \"diagnostic\": \"Incremental Contract Loop passed (1 files across implementation)\",\n  \"durationMs\": 459,\n  \"externalEgressBytes\": 0\n}\n",
+   "stderr": "",
+   "file_before": "def add(a, b):\n    return a + b\n",
+   "file_after": "def add(a, b):\n    return a + b\n\ndef mul(a, b):\n    return a * b\n",
+   "file_changed": true
+  }
+ ],
+ "model_calls_log": [
+  {
+   "t": 1798083809.612947,
+   "scenario": "syntax_fix",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:syntax_fix tag:syntax_fix#gratuit#vide\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083809.8289165,
+   "scenario": "syntax_fix",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "t": 1798083809.85892,
+   "scenario": "syntax_never",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:syntax_never tag:syntax_never#gratuit#vide\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083809.9759252,
+   "scenario": "syntax_never",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083810.092917,
+   "scenario": "semantic_bug",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:semantic_bug tag:semantic_bug#gratuit#vide\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "t": 1798083810.1154194,
+   "scenario": "ts_type_error",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:ts_type_error tag:ts_type_error#gratuit#vide\nÉcris le code demandé.",
+   "reply": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "t": 1798083810.1231382,
+   "scenario": "js_broken",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:js_broken tag:js_broken#gratuit#vide\nÉcris le code demandé.",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083810.1608973,
+   "scenario": "js_broken",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\n/tmp/somalix-ast-NskRl4/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083810.1911771,
+   "scenario": "go_broken",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:go_broken tag:go_broken#gratuit#vide\nÉcris le code demandé.",
+   "reply": "```go\npackage main\nfunc main() {\n  fmt.Println(\"x\"\n```"
+  },
+  {
+   "t": 1798083810.1959445,
+   "scenario": "second_block",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:second_block tag:second_block#gratuit#vide\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083810.2160728,
+   "scenario": "multi_file_bug",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:multi_file_bug tag:multi_file_bug#gratuit#vide\nÉcris le code demandé.",
+   "reply": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "t": 1798083812.8638585,
+   "scenario": "syntax_fix",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:syntax_fix tag:syntax_fix#gratuit#tests_ok\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083812.9811063,
+   "scenario": "syntax_fix",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "t": 1798083813.0031116,
+   "scenario": "syntax_never",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:syntax_never tag:syntax_never#gratuit#tests_ok\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083813.1249788,
+   "scenario": "syntax_never",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083813.2301698,
+   "scenario": "semantic_bug",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:semantic_bug tag:semantic_bug#gratuit#tests_ok\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "t": 1798083813.255719,
+   "scenario": "ts_type_error",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:ts_type_error tag:ts_type_error#gratuit#tests_ok\nÉcris le code demandé.",
+   "reply": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "t": 1798083813.2633986,
+   "scenario": "js_broken",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:js_broken tag:js_broken#gratuit#tests_ok\nÉcris le code demandé.",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083813.294368,
+   "scenario": "js_broken",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\n/tmp/somalix-ast-k54WJv/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083813.3281894,
+   "scenario": "go_broken",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:go_broken tag:go_broken#gratuit#tests_ok\nÉcris le code demandé.",
+   "reply": "```go\npackage main\nfunc main() {\n  fmt.Println(\"x\"\n```"
+  },
+  {
+   "t": 1798083813.3337467,
+   "scenario": "second_block",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:second_block tag:second_block#gratuit#tests_ok\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083813.359316,
+   "scenario": "multi_file_bug",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:multi_file_bug tag:multi_file_bug#gratuit#tests_ok\nÉcris le code demandé.",
+   "reply": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "t": 1798083816.0059354,
+   "scenario": "syntax_fix",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:syntax_fix tag:syntax_fix#gratuit#tests_ko\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083816.1308963,
+   "scenario": "syntax_fix",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "t": 1798083816.1539216,
+   "scenario": "syntax_never",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:syntax_never tag:syntax_never#gratuit#tests_ko\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083816.276164,
+   "scenario": "syntax_never",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083816.386881,
+   "scenario": "semantic_bug",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:semantic_bug tag:semantic_bug#gratuit#tests_ko\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "t": 1798083816.411941,
+   "scenario": "ts_type_error",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:ts_type_error tag:ts_type_error#gratuit#tests_ko\nÉcris le code demandé.",
+   "reply": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "t": 1798083816.4179933,
+   "scenario": "js_broken",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:js_broken tag:js_broken#gratuit#tests_ko\nÉcris le code demandé.",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083816.4547768,
+   "scenario": "js_broken",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\n/tmp/somalix-ast-WniAzc/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083816.4889145,
+   "scenario": "go_broken",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:go_broken tag:go_broken#gratuit#tests_ko\nÉcris le code demandé.",
+   "reply": "```go\npackage main\nfunc main() {\n  fmt.Println(\"x\"\n```"
+  },
+  {
+   "t": 1798083816.4937763,
+   "scenario": "second_block",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:second_block tag:second_block#gratuit#tests_ko\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083816.5191507,
+   "scenario": "multi_file_bug",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:multi_file_bug tag:multi_file_bug#gratuit#tests_ko\nÉcris le code demandé.",
+   "reply": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "t": 1798083819.1503484,
+   "scenario": "syntax_fix",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:syntax_fix tag:syntax_fix#pro#vide\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083819.2755678,
+   "scenario": "syntax_fix",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "t": 1798083819.3012707,
+   "scenario": "syntax_never",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:syntax_never tag:syntax_never#pro#vide\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083819.4177036,
+   "scenario": "syntax_never",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083819.5361266,
+   "scenario": "syntax_never",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083819.6398973,
+   "scenario": "syntax_never",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083819.753517,
+   "scenario": "semantic_bug",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:semantic_bug tag:semantic_bug#pro#vide\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "t": 1798083819.7791224,
+   "scenario": "ts_type_error",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:ts_type_error tag:ts_type_error#pro#vide\nÉcris le code demandé.",
+   "reply": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "t": 1798083819.801408,
+   "scenario": "js_broken",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:js_broken tag:js_broken#pro#vide\nÉcris le code demandé.",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083819.8354783,
+   "scenario": "js_broken",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\n/tmp/somalix-ast-Cd7CJ9/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083819.868026,
+   "scenario": "js_broken",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\n/tmp/somalix-ast-5kWw8R/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083819.89988,
+   "scenario": "js_broken",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\n/tmp/somalix-ast-9R93M1/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083819.932035,
+   "scenario": "go_broken",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:go_broken tag:go_broken#pro#vide\nÉcris le code demandé.",
+   "reply": "```go\npackage main\nfunc main() {\n  fmt.Println(\"x\"\n```"
+  },
+  {
+   "t": 1798083819.9361236,
+   "scenario": "second_block",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:second_block tag:second_block#pro#vide\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083820.0730133,
+   "scenario": "second_block",
+   "attempt": 1,
+   "last_user_message": "Incremental Contract Loop stopped at phase=IMPLEMENTATION file=module_2.py. Already verified: module_1.py. Fix ONLY module_2.py using this exact error and return corrected fenced block(s):\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def mul(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083820.2019105,
+   "scenario": "second_block",
+   "attempt": 1,
+   "last_user_message": "Incremental Contract Loop stopped at phase=IMPLEMENTATION file=module_2.py. Already verified: module_1.py. Fix ONLY module_2.py using this exact error and return corrected fenced block(s):\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def mul(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083820.32314,
+   "scenario": "second_block",
+   "attempt": 1,
+   "last_user_message": "Incremental Contract Loop stopped at phase=IMPLEMENTATION file=module_2.py. Already verified: module_1.py. Fix ONLY module_2.py using this exact error and return corrected fenced block(s):\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def mul(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083820.4493802,
+   "scenario": "multi_file_bug",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:multi_file_bug tag:multi_file_bug#pro#vide\nÉcris le code demandé.",
+   "reply": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "t": 1798083823.0166461,
+   "scenario": "syntax_fix",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:syntax_fix tag:syntax_fix#pro#tests_ok\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083823.1436641,
+   "scenario": "syntax_fix",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "t": 1798083823.6079743,
+   "scenario": "syntax_never",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:syntax_never tag:syntax_never#pro#tests_ok\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083823.7295787,
+   "scenario": "syntax_never",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083823.8394268,
+   "scenario": "syntax_never",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083823.9498796,
+   "scenario": "syntax_never",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083824.0676641,
+   "scenario": "semantic_bug",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:semantic_bug tag:semantic_bug#pro#tests_ok\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "t": 1798083824.358642,
+   "scenario": "ts_type_error",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:ts_type_error tag:ts_type_error#pro#tests_ok\nÉcris le code demandé.",
+   "reply": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "t": 1798083824.6245828,
+   "scenario": "js_broken",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:js_broken tag:js_broken#pro#tests_ok\nÉcris le code demandé.",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083824.6552246,
+   "scenario": "js_broken",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\n/tmp/somalix-ast-J8zS51/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083824.6921587,
+   "scenario": "js_broken",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\n/tmp/somalix-ast-DaUkGO/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083824.7268958,
+   "scenario": "js_broken",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\n/tmp/somalix-ast-EcVFoN/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083824.7636087,
+   "scenario": "go_broken",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:go_broken tag:go_broken#pro#tests_ok\nÉcris le code demandé.",
+   "reply": "```go\npackage main\nfunc main() {\n  fmt.Println(\"x\"\n```"
+  },
+  {
+   "t": 1798083824.801904,
+   "scenario": "second_block",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:second_block tag:second_block#pro#tests_ok\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083824.926524,
+   "scenario": "second_block",
+   "attempt": 1,
+   "last_user_message": "Incremental Contract Loop stopped at phase=IMPLEMENTATION file=module_2.py. Already verified: module_1.py. Fix ONLY module_2.py using this exact error and return corrected fenced block(s):\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def mul(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083825.0637393,
+   "scenario": "second_block",
+   "attempt": 1,
+   "last_user_message": "Incremental Contract Loop stopped at phase=IMPLEMENTATION file=module_2.py. Already verified: module_1.py. Fix ONLY module_2.py using this exact error and return corrected fenced block(s):\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def mul(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083825.190994,
+   "scenario": "second_block",
+   "attempt": 1,
+   "last_user_message": "Incremental Contract Loop stopped at phase=IMPLEMENTATION file=module_2.py. Already verified: module_1.py. Fix ONLY module_2.py using this exact error and return corrected fenced block(s):\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def mul(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083825.3159578,
+   "scenario": "multi_file_bug",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:multi_file_bug tag:multi_file_bug#pro#tests_ok\nÉcris le code demandé.",
+   "reply": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "t": 1798083825.6173518,
+   "scenario": "syntax_fix",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:syntax_fix\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083825.726387,
+   "scenario": "syntax_fix",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "t": 1798083828.5506427,
+   "scenario": "syntax_fix",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:syntax_fix tag:syntax_fix#pro#tests_ko\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083828.6606252,
+   "scenario": "syntax_fix",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "t": 1798083828.964701,
+   "scenario": "syntax_fix",
+   "attempt": 1,
+   "last_user_message": "Workspace test/typecheck (pytest) failed with this error. Fix the logic/types and return ONLY corrected code in a fenced block:\n\n[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "t": 1798083829.25943,
+   "scenario": "syntax_fix",
+   "attempt": 1,
+   "last_user_message": "Workspace test/typecheck (pytest) failed with this error. Fix the logic/types and return ONLY corrected code in a fenced block:\n\n[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```"
+  },
+  {
+   "t": 1798083829.5572994,
+   "scenario": "syntax_never",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:syntax_never tag:syntax_never#pro#tests_ko\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083829.6589026,
+   "scenario": "syntax_never",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083829.780064,
+   "scenario": "syntax_never",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083829.8928573,
+   "scenario": "syntax_never",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b)\n    return a + b\n```"
+  },
+  {
+   "t": 1798083830.008836,
+   "scenario": "semantic_bug",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:semantic_bug tag:semantic_bug#pro#tests_ko\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "t": 1798083830.298847,
+   "scenario": "semantic_bug",
+   "attempt": 1,
+   "last_user_message": "Workspace test/typecheck (pytest) failed with this error. Fix the logic/types and return ONLY corrected code in a fenced block:\n\n[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q",
+   "reply": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "t": 1798083830.5834885,
+   "scenario": "semantic_bug",
+   "attempt": 1,
+   "last_user_message": "Workspace test/typecheck (pytest) failed with this error. Fix the logic/types and return ONLY corrected code in a fenced block:\n\n[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q",
+   "reply": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "t": 1798083830.8904133,
+   "scenario": "semantic_bug",
+   "attempt": 1,
+   "last_user_message": "Workspace test/typecheck (pytest) failed with this error. Fix the logic/types and return ONLY corrected code in a fenced block:\n\n[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q",
+   "reply": "```python\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "t": 1798083831.1829448,
+   "scenario": "ts_type_error",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:ts_type_error tag:ts_type_error#pro#tests_ko\nÉcris le code demandé.",
+   "reply": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "t": 1798083831.4545574,
+   "scenario": "ts_type_error",
+   "attempt": 1,
+   "last_user_message": "Workspace test/typecheck (pytest) failed with this error. Fix the logic/types and return ONLY corrected code in a fenced block:\n\n[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q",
+   "reply": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "t": 1798083831.7439256,
+   "scenario": "ts_type_error",
+   "attempt": 1,
+   "last_user_message": "Workspace test/typecheck (pytest) failed with this error. Fix the logic/types and return ONLY corrected code in a fenced block:\n\n[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q",
+   "reply": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "t": 1798083832.0108023,
+   "scenario": "ts_type_error",
+   "attempt": 1,
+   "last_user_message": "Workspace test/typecheck (pytest) failed with this error. Fix the logic/types and return ONLY corrected code in a fenced block:\n\n[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q",
+   "reply": "```typescript\nconst total: number = \"douze\";\nfunction f(x: number): string { return x; }\n```"
+  },
+  {
+   "t": 1798083832.2841833,
+   "scenario": "js_broken",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:js_broken tag:js_broken#pro#tests_ko\nÉcris le code demandé.",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083832.3220778,
+   "scenario": "js_broken",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\n/tmp/somalix-ast-DDSdIh/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083832.3527284,
+   "scenario": "js_broken",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\n/tmp/somalix-ast-ZgK11n/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083832.382155,
+   "scenario": "js_broken",
+   "attempt": 1,
+   "last_user_message": "AST/Compiler syntax check failed with this exact error. Fix it and return ONLY corrected code in a fenced block:\n\n/tmp/somalix-ast-NKxlzZ/check.mjs:2\n  return 1;\n         ^\n\nSyntaxError: Unexpected number\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.24.0\n",
+   "reply": "```javascript\nfunction f( {\n  return 1;\n}\n```"
+  },
+  {
+   "t": 1798083832.420019,
+   "scenario": "go_broken",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:go_broken tag:go_broken#pro#tests_ko\nÉcris le code demandé.",
+   "reply": "```go\npackage main\nfunc main() {\n  fmt.Println(\"x\"\n```"
+  },
+  {
+   "t": 1798083832.4254088,
+   "scenario": "second_block",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:second_block tag:second_block#pro#tests_ko\nÉcris le code demandé.",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083832.5509136,
+   "scenario": "second_block",
+   "attempt": 1,
+   "last_user_message": "Incremental Contract Loop stopped at phase=IMPLEMENTATION file=module_2.py. Already verified: module_1.py. Fix ONLY module_2.py using this exact error and return corrected fenced block(s):\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def mul(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083832.6844528,
+   "scenario": "second_block",
+   "attempt": 1,
+   "last_user_message": "Incremental Contract Loop stopped at phase=IMPLEMENTATION file=module_2.py. Already verified: module_1.py. Fix ONLY module_2.py using this exact error and return corrected fenced block(s):\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def mul(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083832.8188615,
+   "scenario": "second_block",
+   "attempt": 1,
+   "last_user_message": "Incremental Contract Loop stopped at phase=IMPLEMENTATION file=module_2.py. Already verified: module_1.py. Fix ONLY module_2.py using this exact error and return corrected fenced block(s):\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ast.py\", line 46, in parse\n    return compile(source, filename, mode, flags,\n                   _feature_version=feature_version, optimize=optimize)\n  File \"<unknown>\", line 1\n    def mul(a, b)\n                 ^\nSyntaxError: expected ':'\n",
+   "reply": "```python\ndef add(a, b):\n    return a + b\n```\n\nEt la version avancée :\n\n```python\ndef mul(a, b)\n    return a * b\n```"
+  },
+  {
+   "t": 1798083832.9700165,
+   "scenario": "multi_file_bug",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:multi_file_bug tag:multi_file_bug#pro#tests_ko\nÉcris le code demandé.",
+   "reply": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "t": 1798083833.2739463,
+   "scenario": "multi_file_bug",
+   "attempt": 1,
+   "last_user_message": "Workspace test/typecheck (pytest) failed after contract pass. Fix and return ONLY corrected fenced block(s):\n\n[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q",
+   "reply": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "t": 1798083833.5840816,
+   "scenario": "multi_file_bug",
+   "attempt": 1,
+   "last_user_message": "Workspace test/typecheck (pytest) failed after contract pass. Fix and return ONLY corrected fenced block(s):\n\n[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q",
+   "reply": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "t": 1798083833.8988247,
+   "scenario": "multi_file_bug",
+   "attempt": 1,
+   "last_user_message": "Workspace test/typecheck (pytest) failed after contract pass. Fix and return ONLY corrected fenced block(s):\n\n[pytest failed] F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________________ test_ko ____________________________________\n\n    def test_ko():\n>       assert 1 + 1 == 3\nE       assert (1 + 1) == 3\n\ntests/test_ko.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ko.py::test_ko - assert (1 + 1) == 3\n1 failed in 0.01s\n\nCommand failed: python3 -m pytest -q",
+   "reply": "```python:calc/types.py\nfrom dataclasses import dataclass\n@dataclass\nclass Pair:\n    a: int\n    b: int\n```\n\n```python:calc/ops.py\nfrom calc.types import Pair\ndef add(p: Pair) -> int:\n    return p.a - p.b\n```"
+  },
+  {
+   "t": 1798083834.2829845,
+   "scenario": "agent_wrong",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:agent_wrong Ajoute une fonction mul à mathlib.py",
+   "reply": "```python:mathlib.py\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "t": 1798083834.6838067,
+   "scenario": "agent_right",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:agent_right Ajoute une fonction mul à mathlib.py",
+   "reply": "```python:mathlib.py\ndef add(a, b):\n    return a + b\n\ndef mul(a, b):\n    return a * b\n```"
+  },
+  {
+   "t": 1798083835.2294323,
+   "scenario": "agent_wrong",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:agent_wrong Ajoute une fonction mul à mathlib.py",
+   "reply": "```python:mathlib.py\ndef add(a, b):\n    return a - b\n```"
+  },
+  {
+   "t": 1798083835.756188,
+   "scenario": "agent_right",
+   "attempt": 0,
+   "last_user_message": "SCENARIO:agent_right Ajoute une fonction mul à mathlib.py",
+   "reply": "```python:mathlib.py\ndef add(a, b):\n    return a + b\n\ndef mul(a, b):\n    return a * b\n```"
+  }
+ ]
+}

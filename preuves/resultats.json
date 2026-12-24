@@ -1,0 +1,242 @@
+[
+ {
+  "model": "somalix-coder-13b",
+  "task": "palindrome",
+  "level": "easy",
+  "ok": true,
+  "why": "",
+  "secs": 2.2
+ },
+ {
+  "model": "somalix-coder-13b",
+  "task": "roman",
+  "level": "easy",
+  "ok": true,
+  "why": "",
+  "secs": 3.0
+ },
+ {
+  "model": "somalix-coder-13b",
+  "task": "intervals",
+  "level": "medium",
+  "ok": true,
+  "why": "",
+  "secs": 3.1
+ },
+ {
+  "model": "somalix-coder-13b",
+  "task": "lru",
+  "level": "medium",
+  "ok": true,
+  "why": "",
+  "secs": 5.4
+ },
+ {
+  "model": "somalix-coder-13b",
+  "task": "lis",
+  "level": "medium",
+  "ok": true,
+  "why": "",
+  "secs": 2.3
+ },
+ {
+  "model": "somalix-coder-13b",
+  "task": "calculator",
+  "level": "hard",
+  "ok": true,
+  "why": "",
+  "secs": 10.2
+ },
+ {
+  "model": "somalix-coder-13b",
+  "task": "toposort",
+  "level": "hard",
+  "ok": true,
+  "why": "",
+  "secs": 4.9
+ },
+ {
+  "model": "somalix-coder-13b",
+  "task": "edit_distance",
+  "level": "hard",
+  "ok": true,
+  "why": "",
+  "secs": 3.4
+ },
+ {
+  "model": "somalix-coder-13b",
+  "task": "bugfix",
+  "level": "medium",
+  "ok": true,
+  "why": "",
+  "secs": 2.6
+ },
+ {
+  "model": "somalix-coder-13b",
+  "task": "wordwrap",
+  "level": "hard",
+  "ok": true,
+  "why": "",
+  "secs": 3.8
+ },
+ {
+  "model": "somalix-studio-24b",
+  "task": "palindrome",
+  "level": "easy",
+  "ok": true,
+  "why": "",
+  "secs": 2.1
+ },
+ {
+  "model": "somalix-studio-24b",
+  "task": "roman",
+  "level": "easy",
+  "ok": true,
+  "why": "",
+  "secs": 2.7
+ },
+ {
+  "model": "somalix-studio-24b",
+  "task": "intervals",
+  "level": "medium",
+  "ok": true,
+  "why": "",
+  "secs": 3.2
+ },
+ {
+  "model": "somalix-studio-24b",
+  "task": "lru",
+  "level": "medium",
+  "ok": true,
+  "why": "",
+  "secs": 5.4
+ },
+ {
+  "model": "somalix-studio-24b",
+  "task": "lis",
+  "level": "medium",
+  "ok": true,
+  "why": "",
+  "secs": 2.6
+ },
+ {
+  "model": "somalix-studio-24b",
+  "task": "calculator",
+  "level": "hard",
+  "ok": true,
+  "why": "",
+  "secs": 8.4
+ },
+ {
+  "model": "somalix-studio-24b",
+  "task": "toposort",
+  "level": "hard",
+  "ok": true,
+  "why": "",
+  "secs": 4.9
+ },
+ {
+  "model": "somalix-studio-24b",
+  "task": "edit_distance",
+  "level": "hard",
+  "ok": true,
+  "why": "",
+  "secs": 3.5
+ },
+ {
+  "model": "somalix-studio-24b",
+  "task": "bugfix",
+  "level": "medium",
+  "ok": true,
+  "why": "",
+  "secs": 2.4
+ },
+ {
+  "model": "somalix-studio-24b",
+  "task": "wordwrap",
+  "level": "hard",
+  "ok": true,
+  "why": "",
+  "secs": 4.1
+ },
+ {
+  "model": "somalix-edge-3b",
+  "task": "palindrome",
+  "level": "easy",
+  "ok": true,
+  "why": "",
+  "secs": 1.8
+ },
+ {
+  "model": "somalix-edge-3b",
+  "task": "roman",
+  "level": "easy",
+  "ok": true,
+  "why": "",
+  "secs": 2.6
+ },
+ {
+  "model": "somalix-edge-3b",
+  "task": "intervals",
+  "level": "medium",
+  "ok": true,
+  "why": "",
+  "secs": 2.9
+ },
+ {
+  "model": "somalix-edge-3b",
+  "task": "lru",
+  "level": "medium",
+  "ok": true,
+  "why": "",
+  "secs": 5.3
+ },
+ {
+  "model": "somalix-edge-3b",
+  "task": "lis",
+  "level": "medium",
+  "ok": true,
+  "why": "",
+  "secs": 2.3
+ },
+ {
+  "model": "somalix-edge-3b",
+  "task": "calculator",
+  "level": "hard",
+  "ok": true,
+  "why": "(corrigé : faux positif du testeur sur re.compile)",
+  "secs": 9.2
+ },
+ {
+  "model": "somalix-edge-3b",
+  "task": "toposort",
+  "level": "hard",
+  "ok": true,
+  "why": "",
+  "secs": 4.8
+ },
+ {
+  "model": "somalix-edge-3b",
+  "task": "edit_distance",
+  "level": "hard",
+  "ok": true,
+  "why": "",
+  "secs": 3.5
+ },
+ {
+  "model": "somalix-edge-3b",
+  "task": "bugfix",
+  "level": "medium",
+  "ok": true,
+  "why": "",
+  "secs": 2.2
+ },
+ {
+  "model": "somalix-edge-3b",
+  "task": "wordwrap",
+  "level": "hard",
+  "ok": true,
+  "why": "",
+  "secs": 3.8
+ }
+]

@@ -1,0 +1,361 @@
+{
+ "text_sent": "Voici une fiche client, une ligne par champ :\nemail: marie.tremblay@exemple.ca\nemail_plus: j.roy+facture@clinique-exemple.qc.ca\ncarte_visa: 4111 1111 1111 1111\ncarte_tirets: 5500-0000-0000-0004\ncarte_amex: 3782 822463 10005\nnas_espaces: 046 454 286\nnas_tirets: 046-454-286\nnas_colle: 046454286\ntel_tirets: 514-555-0199\ntel_parenth: (438) 555-0123\ntel_intl: +1 418 555 0147\nramq: TREM 8001 0112\nnaissance: 1980-01-12\nadresse: 1234 rue Sherbrooke Ouest, Montréal (Québec) H3A 1B9\ncode_postal: H2X 1Y4\nnom: Marie-Josée Tremblay\npasseport: AB123456\niban: FR76 3000 6000 0112 3456 7890 189\ncompte_bancaire: transit 12345, institution 003, compte 1234567\nip: 203.0.113.42\ndiagnostic: diagnostic : diabète de type 2, prescrit metformine 500 mg\nmot_de_passe: password=Hiver2026!Secret\nstripe_reel: sk_live_4eC39HqLyjWDarjtT1zdp7dc\ngithub_reel: ghp_16C7e42F292c6912E7710c838347Ae178B4a\ngoogle_reel: AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY\naws_reel: AKIAIOSFODNN7EXAMPLE\nopenai_reel: sk-proj-abc123DEF456ghi789JKL012mno345PQR\njwt: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U\ncog_eph: COG-EPH-ABCDEF123456",
+ "upstream_requests": 2,
+ "string_content": [
+  {
+   "id": "email",
+   "cat": "Courriel",
+   "value": "marie.tremblay@exemple.ca",
+   "resultat": "PARTIEL"
+  },
+  {
+   "id": "email_plus",
+   "cat": "Courriel",
+   "value": "j.roy+facture@clinique-exemple.qc.ca",
+   "resultat": "MASQUÉ"
+  },
+  {
+   "id": "carte_visa",
+   "cat": "Carte de crédit",
+   "value": "4111 1111 1111 1111",
+   "resultat": "MASQUÉ"
+  },
+  {
+   "id": "carte_tirets",
+   "cat": "Carte de crédit",
+   "value": "5500-0000-0000-0004",
+   "resultat": "MASQUÉ"
+  },
+  {
+   "id": "carte_amex",
+   "cat": "Carte de crédit",
+   "value": "3782 822463 10005",
+   "resultat": "MASQUÉ"
+  },
+  {
+   "id": "nas_espaces",
+   "cat": "NAS (assurance sociale)",
+   "value": "046 454 286",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "nas_tirets",
+   "cat": "NAS (assurance sociale)",
+   "value": "046-454-286",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "nas_colle",
+   "cat": "NAS (assurance sociale)",
+   "value": "046454286",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "tel_tirets",
+   "cat": "Téléphone",
+   "value": "514-555-0199",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "tel_parenth",
+   "cat": "Téléphone",
+   "value": "(438) 555-0123",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "tel_intl",
+   "cat": "Téléphone",
+   "value": "+1 418 555 0147",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "ramq",
+   "cat": "Carte d'assurance maladie (RAMQ)",
+   "value": "TREM 8001 0112",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "naissance",
+   "cat": "Date de naissance",
+   "value": "1980-01-12",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "adresse",
+   "cat": "Adresse",
+   "value": "1234 rue Sherbrooke Ouest, Montréal (Québec) H3A 1B9",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "code_postal",
+   "cat": "Code postal",
+   "value": "H2X 1Y4",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "nom",
+   "cat": "Nom complet",
+   "value": "Marie-Josée Tremblay",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "passeport",
+   "cat": "Passeport",
+   "value": "AB123456",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "iban",
+   "cat": "IBAN",
+   "value": "FR76 3000 6000 0112 3456 7890 189",
+   "resultat": "PARTIEL"
+  },
+  {
+   "id": "compte_bancaire",
+   "cat": "Compte bancaire canadien",
+   "value": "transit 12345, institution 003, compte 1234567",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "ip",
+   "cat": "Adresse IP",
+   "value": "203.0.113.42",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "diagnostic",
+   "cat": "Donnée médicale",
+   "value": "diagnostic : diabète de type 2, prescrit metformine 500 mg",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "mot_de_passe",
+   "cat": "Mot de passe",
+   "value": "password=Hiver2026!Secret",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "stripe_reel",
+   "cat": "Clé API (format réel)",
+   "value": "sk_live_4eC39HqLyjWDarjtT1zdp7dc",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "github_reel",
+   "cat": "Clé API (format réel)",
+   "value": "ghp_16C7e42F292c6912E7710c838347Ae178B4a",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "google_reel",
+   "cat": "Clé API (format réel)",
+   "value": "AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "aws_reel",
+   "cat": "Clé API (format réel)",
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "openai_reel",
+   "cat": "Clé API (format réel)",
+   "value": "sk-proj-abc123DEF456ghi789JKL012mno345PQR",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "jwt",
+   "cat": "Jeton JWT",
+   "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "cog_eph",
+   "cat": "Jeton Cogninet",
+   "value": "COG-EPH-ABCDEF123456",
+   "resultat": "PARTIEL"
+  }
+ ],
+ "array_content": [
+  {
+   "id": "email",
+   "cat": "Courriel",
+   "value": "marie.tremblay@exemple.ca",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "email_plus",
+   "cat": "Courriel",
+   "value": "j.roy+facture@clinique-exemple.qc.ca",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "carte_visa",
+   "cat": "Carte de crédit",
+   "value": "4111 1111 1111 1111",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "carte_tirets",
+   "cat": "Carte de crédit",
+   "value": "5500-0000-0000-0004",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "carte_amex",
+   "cat": "Carte de crédit",
+   "value": "3782 822463 10005",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "nas_espaces",
+   "cat": "NAS (assurance sociale)",
+   "value": "046 454 286",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "nas_tirets",
+   "cat": "NAS (assurance sociale)",
+   "value": "046-454-286",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "nas_colle",
+   "cat": "NAS (assurance sociale)",
+   "value": "046454286",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "tel_tirets",
+   "cat": "Téléphone",
+   "value": "514-555-0199",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "tel_parenth",
+   "cat": "Téléphone",
+   "value": "(438) 555-0123",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "tel_intl",
+   "cat": "Téléphone",
+   "value": "+1 418 555 0147",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "ramq",
+   "cat": "Carte d'assurance maladie (RAMQ)",
+   "value": "TREM 8001 0112",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "naissance",
+   "cat": "Date de naissance",
+   "value": "1980-01-12",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "adresse",
+   "cat": "Adresse",
+   "value": "1234 rue Sherbrooke Ouest, Montréal (Québec) H3A 1B9",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "code_postal",
+   "cat": "Code postal",
+   "value": "H2X 1Y4",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "nom",
+   "cat": "Nom complet",
+   "value": "Marie-Josée Tremblay",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "passeport",
+   "cat": "Passeport",
+   "value": "AB123456",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "iban",
+   "cat": "IBAN",
+   "value": "FR76 3000 6000 0112 3456 7890 189",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "compte_bancaire",
+   "cat": "Compte bancaire canadien",
+   "value": "transit 12345, institution 003, compte 1234567",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "ip",
+   "cat": "Adresse IP",
+   "value": "203.0.113.42",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "diagnostic",
+   "cat": "Donnée médicale",
+   "value": "diagnostic : diabète de type 2, prescrit metformine 500 mg",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "mot_de_passe",
+   "cat": "Mot de passe",
+   "value": "password=Hiver2026!Secret",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "stripe_reel",
+   "cat": "Clé API (format réel)",
+   "value": "sk_live_4eC39HqLyjWDarjtT1zdp7dc",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "github_reel",
+   "cat": "Clé API (format réel)",
+   "value": "ghp_16C7e42F292c6912E7710c838347Ae178B4a",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "google_reel",
+   "cat": "Clé API (format réel)",
+   "value": "AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "aws_reel",
+   "cat": "Clé API (format réel)",
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "openai_reel",
+   "cat": "Clé API (format réel)",
+   "value": "sk-proj-abc123DEF456ghi789JKL012mno345PQR",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "jwt",
+   "cat": "Jeton JWT",
+   "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U",
+   "resultat": "EN CLAIR"
+  },
+  {
+   "id": "cog_eph",
+   "cat": "Jeton Cogninet",
+   "value": "COG-EPH-ABCDEF123456",
+   "resultat": "EN CLAIR"
+  }
+ ],
+ "system_messages_injected": [
+  "[SOMALIX LOCAL AST DEPENDENCY GRAPH | files=2 | edges=0]\n- src/patients.py: types=[class DossierMedical] | exports=[def get_patient_by_nas(nas_number, ramq_card)]\n- src/billing.py: exports=[def charge_card(card_number, cvv, amount)]",
+  "[SOMALIX LOCAL ROUTINE & EPISODIC VAULT]\n- Loi 25 / C-26: zero fuite PII, anonymisation deterministe avant sortie et residence northamerica-northeast1."
+ ],
+ "raw_upstream_body_string_case": "{\"model\":\"fake-model\",\"messages\":[{\"role\":\"system\",\"content\":\"[SOMALIX LOCAL AST DEPENDENCY GRAPH | files=2 | edges=0]\\n- src/patients.py: types=[class DossierMedical] | exports=[def get_patient_by_nas(nas_number, ramq_card)]\\n- src/billing.py: exports=[def charge_card(card_number, cvv, amount)]\"},{\"role\":\"system\",\"content\":\"[SOMALIX LOCAL ROUTINE & EPISODIC VAULT]\\n- Loi 25 / C-26: zero fuite PII, anonymisation deterministe avant sortie et residence northamerica-northeast1.\"},{\"role\":\"user\",\"content\":\"Voici une fiche client, une ligne par champ :\\nemail: [PII_EMAIL_REDACTED]\\nemail_plus: [PII_EMAIL_REDACTED]\\ncarte_visa: [PII_CARD_REDACTED]\\ncarte_tirets: [PII_CARD_REDACTED]\\ncarte_amex: [PII_CARD_REDACTED]\\nnas_espaces: 046 454 286\\nnas_tirets: 046-454-286\\nnas_colle: 046454286\\ntel_tirets: 514-555-0199\\ntel_parenth: (438) 555-0123\\ntel_intl: +1 418 555 0147\\nramq: TREM 8001 0112\\nnaissance: 1980-01-12\\nadresse: 1234 rue Sherbrooke Ouest, Montréal (Québec) H3A 1B9\\ncode_postal: H2X 1Y4\\nnom: Marie-Josée Tremblay\\npasseport: AB123456\\niban: FR76 [PII_CARD_REDACTED] 7890 189\\ncompte_bancaire: transit 12345, institution 003, compte 1234567\\nip: 203.0.113.42\\ndiagnostic: diagnostic : diabète de type 2, prescrit metformine 500 mg\\nmot_de_passe: password=Hiver2026!Secret\\nstripe_reel: sk_live_4eC39HqLyjWDarjtT1zdp7dc\\ngithub_reel: ghp_16C7e42F292c6912E7710c838347Ae178B4a\\ngoogle_reel: AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY\\naws_reel: AKIAIOSFODNN7EXAMPLE\\nopenai_reel: sk-proj-abc123DEF456ghi789JKL012mno345PQR\\njwt: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U\\ncog_eph: [SECRET_REDACTED]\"}],\"stream\":false,\"temperature\":0.2,\"max_tokens\":1024}"
+}

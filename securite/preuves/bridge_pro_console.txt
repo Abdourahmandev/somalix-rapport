@@ -1,0 +1,7 @@
+
+Somalix(TM) Local Closed-Loop IDE Bridge active
+  Tier         : PRO (souverain-enterprise-unlimited, 3-pass + test-runner)
+  IDE Endpoint : http://127.0.0.1:11437/v1
+  Local Runner : http://127.0.0.1:11501 (Ministral / Llama / Qwen / DeepSeek)
+  Verification : AST/Syntax (max retries: 3) | Tests: none detected
+

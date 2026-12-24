@@ -1,0 +1,1 @@
+Date : 2026-12-24 13:26 EST · Jeu de données : livecodebench/code_generation_lite, fichier test6.jsonl (release v6, 175 problèmes), sha256 bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5 (identique à l'empreinte publiée par Hugging Face) · Modèle demandé : somalix-coder-13b via https://cogninet.ca/api/somalix/v1 · Python 3.14.8

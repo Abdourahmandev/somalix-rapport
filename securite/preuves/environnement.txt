@@ -1,0 +1,7 @@
+Date des tests : 2026-12-23 22:21 EST
+Machine : Ubuntu 26.10, x86_64
+Node : v24.24.0
+strace : strace -- version 7.0
+somalix-bridge.mjs sha256 : 926a160caeb702f9a20d2245a8502805faf650eecf930aa29da492050910b71e
+App de bureau (AppImage) sha256 : 8e70a8d47f3d76af84e68d44f293b69aa352f784336feb8bfe497dc5db3f7533 (conforme à SHA256SUMS.txt de Cogninet)
+API : https://cogninet.ca/api/somalix/v1 → cogninet.ca = 8.233.129.207 (Google LLC, RDAP ARIN)

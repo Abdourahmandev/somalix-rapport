@@ -1,0 +1,43 @@
+HTTP/2 200 
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+x-defense-architecture: Zero-Knowledge-PQC-Law25
+x-robots-tag: noindex, nofollow, noarchive, noai, noimageai
+x-ip-protection: WIPO-PROOF-SEALED-CAN-QC-2026
+x-permitted-cross-domain-policies: none
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-quantum-readiness: Post-Quantum-Level-5-Sovereign
+x-silicon-root-of-trust: Titan-Enclave-Measured
+x-harvest-now-immunity: Level-5-Lattice-Encrypted
+cross-origin-opener-policy: same-origin-allow-popups
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: camera=(), microphone=(self), geolocation=(), usb=()
+cross-origin-resource-policy: same-site
+content-security-policy: default-src 'none'; frame-ancestors 'none';
+vary: Origin
+access-control-allow-credentials: true
+x-somalix-route-tier: local-edge-cpu
+x-somalix-pii-redacted-count: 0
+x-somalix-egress-policy: zero-external-egress
+x-somalix-airgap-enforced: false
+x-somalix-compliance-edition: sovereign-western
+x-somalix-license-spdx: Apache-2.0
+x-somalix-knowledge-route: FAST_CODE_PATH
+x-somalix-knowledge-hits: 0
+x-somalix-episodic-skills: 0
+x-somalix-web-grounding: NONE
+x-somalix-kv-cache-state: WARM_HIT
+x-somalix-kv-prefix-hash: daccd6744bb6bdb4
+x-somalix-context-tokens-saved: 0
+x-somalix-pruned-tool-outputs: 0
+x-somalix-billing-impact: montreal-sovereign-ai:VERTEX_AI_MONTREAL
+x-somalix-closed-loop-repairs: 0
+content-type: application/json; charset=utf-8
+etag: W/"330-yyiIxf/DTzYoLpyqswb9rYQFUgQ"
+x-cloud-trace-context: e5e93b33b875d7b2471161f49690fbb0;o=1
+date: Thu, 24 Dec 2026 03:29:55 GMT
+server: Google Frontend
+content-length: 816
+via: 1.1 google
+alt-svc: h3=":443"; ma=2592000
+
